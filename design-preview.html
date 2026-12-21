@@ -103,6 +103,7 @@ h1,h2,h3{font-family:'Amiri',serif;font-weight:700;margin:0}
 .lm-more{margin:8px auto 0;display:block;background:none;border:1px solid rgba(168,132,63,.45);padding:12px 26px;font:inherit;font-size:11px;letter-spacing:1.6px;color:var(--ink)}
 
 /* ============ 4) Product landing ============ */
+.pr a{text-decoration:none;color:inherit}
 .pr{position:relative;overflow:hidden;background:#12100E;color:#EDE7DA;min-height:100vh;
   font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;padding-bottom:0}
 .pr::before{content:"";position:absolute;inset:-20% -30% auto -30%;height:620px;
@@ -125,12 +126,12 @@ h1,h2,h3{font-family:'Amiri',serif;font-weight:700;margin:0}
 .pr-hero h1 span:nth-child(2){color:rgba(237,231,218,.55)}
 .pr-hero h1 span:nth-child(3){color:#A8843F}
 .pr-sub{margin:16px 0 0;font-size:14px;line-height:1.85;font-weight:300;color:rgba(237,231,218,.7);max-width:30ch}
-.pr-actions{display:flex;align-items:center;gap:12px;margin:22px 0 0}
+.pr-actions{display:flex;align-items:center;gap:12px;margin:18px 0 0}
 .pr-cta{background:#FAF6EC;color:#12100E;border:0;border-radius:999px;padding:13px 26px;
   font:inherit;font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(250,246,236,.14)}
 .pr-note{font-size:11.5px;color:rgba(237,231,218,.5)}
 
-.pr-stage{position:relative;height:290px;margin:8px 0 0;perspective:1000px;display:grid;place-items:center}
+.pr-stage{position:relative;height:246px;margin:-4px 0 0;perspective:1000px;display:grid;place-items:center}
 .pr-orbit{position:absolute;width:270px;height:270px;border-radius:50%;
   border:1px solid rgba(168,132,63,.28);transform:rotateX(74deg);
   box-shadow:0 0 60px rgba(168,132,63,.16),inset 0 0 40px rgba(168,132,63,.08)}
@@ -181,7 +182,8 @@ h1,h2,h3{font-family:'Amiri',serif;font-weight:700;margin:0}
 .gcard-ic svg{width:17px;height:17px}
 .gcard-tx{flex:1;min-width:0}
 .gcard-tx b{display:block;font-size:12.5px;font-weight:600;color:#FAF6EC;line-height:1.4}
-.gcard-tx small{display:block;margin-top:2px;font-size:10px;color:rgba(237,231,218,.55);line-height:1.5}
+.gcard-tx small{display:block;margin-top:2px;font-size:10px;color:rgba(237,231,218,.55)!important;
+  text-decoration:none!important;line-height:1.5}
 .gcard-go{display:none}
 
 .pr-sec{position:relative;z-index:2;padding:30px 20px 0}
@@ -391,8 +393,6 @@ h1,h2,h3{font-family:'Amiri',serif;font-weight:700;margin:0}
           <span class="pr-note">مجاني · بدون تسجيل</span>
         </div>
       </div>
-    </div>
-
     <div class="pr-stage" aria-hidden="true">
       <div class="pr-orbit"></div>
       <div class="pr-orbit two"></div>
@@ -407,6 +407,7 @@ h1,h2,h3{font-family:'Amiri',serif;font-weight:700;margin:0}
       <div class="pr-chip a"></div>
       <div class="pr-chip b"></div>
       <div class="pr-chip c"></div>
+    </div>
     </div>
 
     <div class="pr-cards">
@@ -478,6 +479,24 @@ h1,h2,h3{font-family:'Amiri',serif;font-weight:700;margin:0}
 
 <script>
 const ids = ['editorial','modern','luxury','product'];
+const PR_TIMES = [[5,14],[6,47],[11,52],[14,39],[16,57],[18,21]];
+function prTick(){
+  const el = document.querySelector('#m-product .pr-cd .tm');
+  if (!el) return;
+  const parts = new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(new Date());
+  const get = t => +parts.find(p=>p.type===t).value;
+  const nowSec = get('hour')*3600 + get('minute')*60 + get('second');
+  let diff = Infinity;
+  for (const [h,m] of PR_TIMES){
+    let d = (h*3600 + m*60) - nowSec;
+    if (d <= 0) d += 86400;
+    if (d < diff) diff = d;
+  }
+  const hh = Math.floor(diff/3600), mm = Math.floor((diff%3600)/60), ss = diff%60;
+  const ar = n => String(n).padStart(2,'0').replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
+  el.textContent = hh > 0 ? ar(hh)+':'+ar(mm)+':'+ar(ss) : ar(mm)+':'+ar(ss);
+}
+setInterval(prTick, 1000); prTick();
 function pick(){
   const h = (location.hash || '').replace('#','');
   const want = ids.includes(h) ? h : 'editorial';
