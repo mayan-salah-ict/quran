@@ -1226,7 +1226,7 @@ const PRAYERS = [
   { key: 'Isha', ar: 'العشاء', icon: '🌙' }
 ];
 const ALADHAN = 'https://api.aladhan.com/v1/timingsByCity?city=Zagazig&country=Egypt&method=5';
-const prayerState = { times: null, timer: null };
+const prayerState = { times: null, timer: null, tz: null };
 
 const toMin = t => { const p = String(t).split(':'); return (+p[0]) * 60 + (+p[1]); };
 const fmt12 = t => {
@@ -1250,6 +1250,7 @@ async function renderPrayer() {
     const t = j && j.data && j.data.timings;
     if (!t) throw new Error('empty');
     prayerState.times = t;
+    prayerState.tz = (j.data.meta && j.data.meta.timezone) || null;
     const hijri = j.data.date && j.data.date.hijri;
     if (hijri) {
       const wd = hijri.weekday && hijri.weekday.ar ? hijri.weekday.ar : '';
@@ -1275,11 +1276,28 @@ async function renderPrayer() {
   }
 }
 
+// الوقت الحالي بالثواني في توقيت المدينة اللي راجع من الـAPI (مش ساعة الجهاز)
+function nowSecondsInTz(tz) {
+  if (tz) {
+    try {
+      const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+      }).formatToParts(new Date());
+      const get = type => {
+        const p = parts.find(x => x.type === type);
+        return p ? +p.value : 0;
+      };
+      return (get('hour') % 24) * 3600 + get('minute') * 60 + get('second');
+    } catch (e) { /* نرجع لساعة الجهاز */ }
+  }
+  const now = new Date();
+  return now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+}
+
 function tick() {
   const t = prayerState.times;
   if (!t) return;
-  const now = new Date();
-  const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+  const nowSec = nowSecondsInTz(prayerState.tz);
   let next = null;
   let nextSec = null;
   for (const p of PRAYERS) {
