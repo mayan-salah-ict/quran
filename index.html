@@ -808,7 +808,7 @@ body:not(.in-page) .site-foot{padding:18px 0}
 <main class="wrap">
 
   <section class="home" id="homeScreen" aria-label="اختيار القسم">
-    <p class="home-lead">اختاري إيه اللي تحبي تعمليه دلوقتي</p>
+    <p class="home-lead">اختار القسم اللي محتاجه</p>
     <nav class="tiles">
       <a class="tile" href="#/prayer">
         <span class="tile-icon" aria-hidden="true">
@@ -816,7 +816,7 @@ body:not(.in-page) .site-foot{padding:18px 0}
         </span>
         <span class="tile-body">
           <b>مواقيت الصلاة</b>
-          <small>مواقيت النهاردة · متابعة صلاتك · خطوات الصلاة</small>
+          <small>مواقيت النهاردة · متابعة الصلاة · خطوات الصلاة</small>
         </span>
       </a>
       <a class="tile" href="#/quran">
@@ -860,7 +860,7 @@ body:not(.in-page) .site-foot{padding:18px 0}
     <div class="card-head">
       <div>
         <p class="kicker">متابعة الصلاة</p>
-        <h2>صلّيتي النهاردة؟</h2>
+        <h2>صلّيت النهاردة؟</h2>
       </div>
       <div class="streak" id="streakBox"><span id="streakNum">٠</span><small>أيام متتالية</small></div>
     </div>
@@ -882,9 +882,9 @@ body:not(.in-page) .site-foot{padding:18px 0}
     </div>
     <ol class="steps" id="stepsList">
       <li><b>الوضوء.</b> نية الطهارة، غسل الكفين، المضمضة والاستنشاق، غسل الوجه، اليدين للمرفقين، مسح الرأس والأذنين، غسل الرجلين للمكعبين، بالترتيب والموالاة.</li>
-      <li><b>النية واستقبال القبلة.</b> تنوي في قلبك الصلاة المعينة (مثل: أصلي فرض الظهر)، وتستقبلين القبلة.</li>
+      <li><b>النية واستقبال القبلة.</b> انوِ في قلبك الصلاة المعينة (مثل: أصلي فرض الظهر)، واستقبل القبلة.</li>
       <li><b>تكبيرة الإحرام.</b> «الله أكبر» مع رفع اليدين، وبها تبدأ الصلاة.</li>
-      <li><b>القيام والقراءة.</b> تقرأين الفاتحة ثم سورة قصيرة في الركعتين الأولى والثانية.</li>
+      <li><b>القيام والقراءة.</b> اقرأ الفاتحة ثم سورة قصيرة في الركعتين الأولى والثانية.</li>
       <li><b>الركوع.</b> «سبحان ربي العظيم» ثلاثًا، ثم الرفع: «سمع الله لمن حمده، ربنا ولك الحمد».</li>
       <li><b>السجود.</b> «سبحان ربي الأعلى» ثلاثًا، ثم الجلوس بين السجدتين، ثم سجدة ثانية.</li>
       <li><b>التشهد والتسليم.</b> التشهد في الجلوس الأخير، والصلاة على النبي ﷺ، ثم التسليم: «السلام عليكم ورحمة الله» يمينًا ثم يسارًا.</li>
@@ -908,7 +908,7 @@ body:not(.in-page) .site-foot{padding:18px 0}
     <div class="card-head">
       <div>
         <p class="kicker">القرآن والتفسير</p>
-        <h2>ابحثي في القرآن</h2>
+        <h2>ابحث في القرآن</h2>
       </div>
     </div>
     <label class="sr-only" for="q">ابحث في القرآن</label>
@@ -1092,7 +1092,7 @@ function runSearch(q) {
   }
   const note = expanded
     ? ' <span class="loose-note">(بحث موسّع شوية عشان نلاقي صيغ قريبة)</span>'
-    : (hits.length < 5 ? ' <span class="loose-note">(لو عايزة نتايج أكتر جرّب كلمة أقصر، زي «صبر» بدل «الصبر»)</span>' : '');
+    : (hits.length < 5 ? ' <span class="loose-note">(لو محتاج نتايج أكتر جرّب كلمة أقصر، زي «صبر» بدل «الصبر»)</span>' : '');
   setStatus(`<span class="count">لقينا <b>${toAr(hits.length)}</b> آية فيها «${esc(q)}»</span>${note}`);
   showMore();
 }
@@ -1236,7 +1236,7 @@ function renderPlanSetup() {
   el.planCard.innerHTML = `
     <section class="card setup-card">
       <h2>خطة الحفظ اليومية</h2>
-      <p class="setup-note">اختاري السورة وعدد الآيات في اليوم، والموقع هيقسّمها عليك يوم بيوم ويسمّعك آيات النهاردة.</p>
+      <p class="setup-note">اختار السورة وعدد الآيات في اليوم، والموقع هيقسّمها عليك يوم بيوم ويسمّعك آيات النهاردة.</p>
       <div class="setup-fields">
         <label class="field"><span>السورة</span>
           <select id="planSurah">${opts}</select>
@@ -1245,7 +1245,7 @@ function renderPlanSetup() {
           <select id="planPerDay">${perDay}</select>
         </label>
       </div>
-      <button id="planStart" class="btn-primary" type="button">ابدأي الخطة</button>
+      <button id="planStart" class="btn-primary" type="button">ابدأ الخطة</button>
       <p class="hint">⭐ = سور قصيرة مناسبة للبداية. تقدّمك بيتحفظ على الجهاز ده بس.</p>
     </section>
   `;
@@ -1286,11 +1286,11 @@ function renderPlanSummary() {
         <button id="planReset" class="btn-ghost" type="button">تغيير الخطة</button>
       </div>
       <div class="bar"><span style="width:${pct}%"></span></div>
-      <p class="plan-sub">خلصتي ${toAr(done)} من ${toAr(vs.length)} آية · فاضل ${toAr(left)}${finished ? ' · خلصتي السورة كلها 🎉' : ''}</p>
+      <p class="plan-sub">خلصت ${toAr(done)} من ${toAr(vs.length)} آية · فاضل ${toAr(left)}${finished ? ' · خلصت السورة كلها 🎉' : ''}</p>
     </section>
   `;
   document.getElementById('planReset').addEventListener('click', () => {
-    if (confirm('تبدأي خطة جديدة؟ التقدم الحالي هيتصفّر (النتائج المحفوظة هتفضل في المراجعة).')) {
+    if (confirm('تبدأ خطة جديدة؟ التقدم الحالي هيتصفّر (النتائج المحفوظة هتفضل في المراجعة).')) {
       hifz.plan = null;
       saveHifz(hifz);
       el.practiceBlock.innerHTML = '';
@@ -1306,7 +1306,7 @@ function renderToday() {
   const dayIdx = daysSince(p.created);
   const range = planRange(p, dayIdx);
   if (!range.verses.length) {
-    el.todayBlock.innerHTML = `<section class="card"><h2>خلصتي السورة كلها 🎉</h2><p class="setup-note">تقدر تبدأي خطة جديدة من «تغيير الخطة» فوق.</p></section>`;
+    el.todayBlock.innerHTML = `<section class="card"><h2>خلصت السورة كلها 🎉</h2><p class="setup-note">تقدر تبدأ خطة جديدة من «تغيير الخطة» فوق.</p></section>`;
     return;
   }
   const rec = hifz.records[todayStr()];
@@ -1330,7 +1330,7 @@ function renderToday() {
       <div class="today-verses">${list}</div>
       <div class="practice-actions">
         <button id="micBtn" class="btn-primary" type="button">🎙️ اسمّعني</button>
-        <button id="typeBtn" class="btn-ghost" type="button">أو اكتبي اللي سمعتيه</button>
+        <button id="typeBtn" class="btn-ghost" type="button">أو اكتب اللي سمعته</button>
       </div>
       <p class="hint">التسميع بالصوت محتاج إذن الميكروفون ومتصفح بيدعم تحويل الكلام لنص (زي كروم). النتيجة تقدير تقريبي.</p>
     </section>
@@ -1462,12 +1462,12 @@ function openPractice(verses, mode, showTyping) {
       <div class="today-verses">${list}</div>
       <div class="practice-actions">
         <button id="micBtn2" class="btn-primary" type="button">🎙️ اسمّعني</button>
-        <button id="typeToggle" class="btn-ghost" type="button">أو اكتبي اللي سمعتيه</button>
+        <button id="typeToggle" class="btn-ghost" type="button">أو اكتب اللي سمعته</button>
       </div>
       <p class="mic-status" id="micStatus" role="status" aria-live="polite"></p>
       <div id="typeBox" ${showTyping ? '' : 'hidden'}>
-        <label class="sr-only" for="spokenText">اللي سمعتيه</label>
-        <textarea id="spokenText" rows="3" placeholder="اكتبي الآيات زي ما قلتيها…"></textarea>
+        <label class="sr-only" for="spokenText">اللي سمعته</label>
+        <textarea id="spokenText" rows="3" placeholder="اكتب الآيات زي ما قلتها…"></textarea>
         <button id="compareBtn" class="btn-primary" type="button">قارني</button>
       </div>
       <div id="practiceResult"></div>
@@ -1482,7 +1482,7 @@ function openPractice(verses, mode, showTyping) {
   });
   document.getElementById('compareBtn').addEventListener('click', () => {
     const txt = document.getElementById('spokenText').value.trim();
-    if (!txt) { setMicStatus('اكتبي اللي قلته الأول.'); return; }
+    if (!txt) { setMicStatus('اكتب اللي قلته الأول.'); return; }
     finishListening(txt, -1);
   });
   el.practiceBlock.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1510,7 +1510,7 @@ function stopMic() {
 function startMic() {
   if (listening) { stopMic(); setMicStatus('وقفنا التسجيل، بنجهز النتيجة…'); return; }
   if (!micSupported()) {
-    setMicStatus('المتصفح ده مش بيدعم تحويل الكلام لنص. اكتبي اللي سمعتيه في الخانة تحت.', 'warn');
+    setMicStatus('المتصفح ده مش بيدعم تحويل الكلام لنص. اكتب اللي سمعته في الخانة تحت.', 'warn');
     const tb = document.getElementById('typeBox');
     if (tb) tb.hidden = false;
     return;
@@ -1524,8 +1524,8 @@ function startMic() {
   let finalText = '';
   let conf = -1;
   listening = true;
-  setMicStatus('بسمعك… اتكلمي عادي، ولما تخلصي اضغطي «اسمّعني» تاني.', 'live');
-  document.getElementById('micBtn2').textContent = '⏹ وقفي التسجيل';
+  setMicStatus('بسمعك… اتكلم عادي، ولما تخلص اضغط «اسمّعني» تاني.', 'live');
+  document.getElementById('micBtn2').textContent = '⏹ وقّف التسجيل';
 
   recog.onresult = e => {
     let interim = '';
@@ -1545,13 +1545,13 @@ function startMic() {
     const b = document.getElementById('micBtn2');
     if (b) b.textContent = '🎙️ اسمّعني';
     if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
-      setMicStatus('الميكروفون مقفول. افتحي إذن الميكروفون من إعدادات المتصفح، أو اكتبي اللي سمعتيه تحت.', 'warn');
+      setMicStatus('الميكروفون مقفول. افتح إذن الميكروفون من إعدادات المتصفح، أو اكتب اللي سمعته تحت.', 'warn');
       const tb = document.getElementById('typeBox');
       if (tb) tb.hidden = false;
     } else if (ev.error === 'no-speech') {
-      setMicStatus('مش سامع صوت. جرّبي تاني واتكلمي أقرب للميكروفون.', 'warn');
+      setMicStatus('مش سامع صوت. جرّب تاني واتكلم أقرب للميكروفون.', 'warn');
     } else {
-      setMicStatus('حصلت مشكلة في التسجيل (' + ev.error + '). جرّبي تاني أو اكتبي اللي سمعتيه.', 'warn');
+      setMicStatus('حصلت مشكلة في التسجيل (' + ev.error + '). جرّب تاني أو اكتب اللي سمعته.', 'warn');
       const tb = document.getElementById('typeBox');
       if (tb) tb.hidden = false;
     }
@@ -1561,9 +1561,9 @@ function startMic() {
     const b = document.getElementById('micBtn2');
     if (b) b.textContent = '🎙️ اسمّعني';
     if (finalText.trim()) finishListening(finalText.trim(), conf);
-    else setMicStatus('مش سمعت حاجة واضحة. جرّبي تاني أو اكتبي اللي سمعتيه.', 'warn');
+    else setMicStatus('مش سمعت حاجة واضحة. جرّب تاني أو اكتب اللي سمعته.', 'warn');
   };
-  try { recog.start(); } catch (e) { setMicStatus('مش قادر أبدأ التسجيل. جرّبي تاني.', 'warn'); }
+  try { recog.start(); } catch (e) { setMicStatus('مش قادر أبدأ التسجيل. جرّب تاني.', 'warn'); }
 }
 
 function finishListening(transcript, conf) {
@@ -1574,11 +1574,11 @@ function finishListening(transcript, conf) {
   const expected = verseTokens.filter(t => t.norm).length;
 
   if (spoken.length < Math.max(2, Math.floor(expected * 0.35))) {
-    setMicStatus('مش سامع كويس — اللي وصلني أقل من المتوقع. جرّبي تاني بصوت أوضح.', 'warn');
+    setMicStatus('مش سامع كويس — اللي وصلني أقل من المتوقع. جرّب تاني بصوت أوضح.', 'warn');
     return;
   }
   if (conf >= 0 && conf < 0.55) {
-    setMicStatus('التحويل مش واثق في اللي سمعه (ثقة منخفضة). جرّبي تاني، أو اكتبي اللي سمعتيه.', 'warn');
+    setMicStatus('التحويل مش واثق في اللي سمعه (ثقة منخفضة). جرّب تاني، أو اكتب اللي سمعته.', 'warn');
     return;
   }
 
@@ -1614,7 +1614,7 @@ function renderResult(res, transcript) {
     const parts = toks.map(t => {
       const w = res.words[wi++];
       const cls = w ? w.status : 'neutral';
-      const title = w && w.status === 'wrong' ? ` title="نطقتيها: ${esc(w.said)}"` : '';
+      const title = w && w.status === 'wrong' ? ` title="نطقتها: ${esc(w.said)}"` : '';
       return `<span class="w ${cls}"${title}>${esc(t.raw)}</span>`;
     }).join(' ');
     return `
@@ -1631,10 +1631,10 @@ function renderResult(res, transcript) {
   if (ratio >= 0.95) verdict = 'ما شاء الله، التسميع مطابق للآية تقريبًا 👏';
   else if (ratio >= 0.75) verdict = 'قريب جدًا — فيه كام كلمة محتاجة تركيز.';
   else if (ratio >= 0.4) verdict = 'نص الآية تقريبًا ظاهر، بس فيه كلمات ناقصة أو غلط.';
-  else verdict = 'التسميع بعيد عن نص الآية. جرّبي تقرأي الآية مرة كمان وبعدين سمّعي.';
+  else verdict = 'التسميع بعيد عن نص الآية. جرّب تقرا الآية مرة كمان وبعدين سمّع.';
 
   const lines = misses.slice(0, 6).map(w => w.status === 'wrong'
-    ? `«${esc(w.raw)}» نطقتيها «${esc(w.said)}»، والصواب «${esc(w.raw)}».`
+    ? `«${esc(w.raw)}» نطقتها «${esc(w.said)}»، والصواب «${esc(w.raw)}».`
     : `«${esc(w.raw)}» مش مسموعة.`);
 
   box.innerHTML = `
@@ -1705,7 +1705,7 @@ async function renderPrayer() {
     if (!prayerState.timer) prayerState.timer = setInterval(tick, 1000);
   } catch (e) {
     nameEl.textContent = 'مش قادر أجيب المواقيت دلوقتي';
-    cdEl.textContent = 'المواقيت مش متاحة — جرّبي تحدّثي الصفحة بعد شوية.';
+    cdEl.textContent = 'المواقيت مش متاحة — جرّب تحدّث الصفحة بعد شوية.';
     noteEl.textContent = 'مفيش أوقات معروضة لأن الـAPI مش راجع، ومش بنألف أوقات.';
     grid.innerHTML = '';
   }
@@ -1833,7 +1833,7 @@ function initRakah() {
   });
   const total = RAKAH[rakahSel];
   document.getElementById('rakahNum').textContent = toAr(rakahDone) + ' / ' + toAr(total);
-  document.getElementById('rakahPlus').textContent = rakahDone >= total ? 'خلصتي الصلاة ✓' : 'ركعة تمت';
+  document.getElementById('rakahPlus').textContent = rakahDone >= total ? 'خلصت الصلاة ✓' : 'ركعة تمت';
 }
 
 document.getElementById('rakahPlus').addEventListener('click', () => {
