@@ -42,7 +42,7 @@ body{
 .site-head{
   background:linear-gradient(180deg,#0f5132 0%,#14603c 100%);
   color:#f3efe4;
-  padding:34px 0 30px;
+  padding:34px 0 54px;
   text-align:center;
   border-bottom:3px solid var(--gold);
 }
@@ -55,7 +55,7 @@ body{
   font-weight:400;
   letter-spacing:.5px;
 }
-.tagline{margin:6px 0 0;font-size:14.5px;color:#d9e4da;font-weight:400}
+.tagline{margin:6px auto 0;max-width:36ch;font-size:14.5px;color:#d9e4da;font-weight:400}
 
 /* search */
 .search-card{
@@ -90,6 +90,7 @@ body{
   border:0;border-radius:50%;background:transparent;color:var(--ink-soft);cursor:pointer;
 }
 .clear-btn:hover{background:var(--green-soft);color:var(--green)}
+.clear-btn[hidden]{display:none}
 .clear-btn svg{width:16px;height:16px}
 
 .examples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
@@ -193,7 +194,7 @@ body{
 @media (max-width:420px){
   .ayah-text{font-size:21px;line-height:2.1}
   .search-card{padding:14px}
-  .site-head{padding:26px 0 26px}
+  .site-head{padding:26px 0 46px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -215,7 +216,7 @@ body{
     <label class="sr-only" for="q">ابحث في القرآن</label>
     <div class="search-field">
       <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="اكتب كلمة أو موضوع… مثال: الصبر" aria-describedby="search-hint">
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="اكتب كلمة أو موضوع…" aria-describedby="search-hint">
       <button id="clear" class="clear-btn" type="button" aria-label="مسح البحث" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
