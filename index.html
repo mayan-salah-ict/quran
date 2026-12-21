@@ -536,10 +536,11 @@ h1,h2{font-weight:600!important}
 .credit{color:var(--muted)!important;font-size:11px;letter-spacing:1px;opacity:.8}
 
 /* العدّاد في سطر واحد */
-.countdown,.next-name,.hero-kicker,.hero-note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.countdown{font-size:clamp(13px,3.6vw,17px)!important;word-spacing:-1px;letter-spacing:.2px}
+.next-name,.hero-kicker,.hero-note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.countdown{white-space:nowrap;overflow:visible}
+.countdown{font-size:clamp(15px,4vw,18px)!important;letter-spacing:1px}
 @media (max-width:430px){
-  .countdown{font-size:15px!important}
+  .countdown{font-size:16px!important;letter-spacing:1px}
   .next-name{font-size:18px!important}
   .hero-kicker{font-size:10.5px!important}
   .hero-note{font-size:10px!important}
@@ -1652,7 +1653,10 @@ function tick() {
   const m = Math.floor((diff % 3600) / 60);
   const s = diff % 60;
   document.getElementById('nextPrayerName').textContent = next.ar + (tomorrow ? ' (بكرة)' : '') + ' · ' + fmt12(t[next.key]);
-  document.getElementById('countdown').textContent = 'باقي ' + toAr(h) + ' ساعة و' + toAr(m) + ' دقيقة و' + toAr(s) + ' ثانية';
+  const pad = n => String(n).padStart(2, '0');
+  document.getElementById('countdown').textContent = 'باقي ' + (h > 0
+    ? toAr(pad(h)) + ':' + toAr(pad(m)) + ':' + toAr(pad(s))
+    : toAr(pad(m)) + ':' + toAr(pad(s)));
   document.getElementById('nextPrayerIcon').textContent = next.icon;
   const cells = document.querySelectorAll('.prayer-cell');
   for (const c of cells) c.classList.toggle('is-next', c.dataset.key === next.key);
