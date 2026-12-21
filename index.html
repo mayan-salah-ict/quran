@@ -197,6 +197,7 @@ body{
   .site-head{padding:26px 0 46px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.loose-note{color:#8b9791;font-size:12.5px}
 
 </style>
 </head>
@@ -257,28 +258,35 @@ const TAFSIR_API = (s, a) => `https://api.quran.com/api/v4/tafsirs/${TAFSIR_ID}/
 const state = {
   surahs: [],
   verses: [],     // {s, sn, a, place, text}
-  norm: [],       // normalized text per verse
+  norm: [],       // نص مطبَّع لكل آية
+  loose: [],      // نسخة موسّعة (من غير حروف العلة) للبحث الاحتياطي
   matches: [],
   shown: 0,
   query: ''
 };
 
-const AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+const AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 const toAr = n => String(n).replace(/\d/g, d => AR[+d]);
 
-const DIACRITICS = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+// تطبيع عربي: يشيل التشكيل، ويوحّد أشكال الألف والهمزة والتاء المربوطة والياء،
+// ويتعامل مع الرسم العثماني (واو صغيرة بدل الألف، وألف خنجرية).
 function normalize(str) {
   return str
-    .replace(DIACRITICS, '')
-    .replace(/[\u0622\u0623\u0625\u0627\u0671]/g, 'ا')
-    .replace(/\u0649/g, 'ي')
-    .replace(/\u0629/g, 'ه')
-    .replace(/\u0624/g, 'و')
-    .replace(/\u0626/g, 'ي')
+    .replace(/\u0648\u0670/g, '\u0627')                                  // وٰ -> ا
+    .replace(/[\u0622\u0623\u0625\u0627\u0671\u0670]/g, '\u0627')        // آ أ إ ا ٱ ٰ -> ا
+    .replace(/[\u0610-\u061A\u064B-\u065F\u06D6-\u06ED\u0640]/g, '')      // تشكيل وعلامات
+    .replace(/\u0649/g, '\u064A')                                        // ى -> ي
+    .replace(/\u0629/g, '\u0647')                                        // ة -> ه
+    .replace(/\u0624/g, '\u0648')                                        // ؤ -> و
+    .replace(/\u0626/g, '\u064A')                                        // ئ -> ي
+    .replace(/\u0621/g, '')                                              // همزة مفردة
     .replace(/[^\u0600-\u06FF\s]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
+
+// بحث موسّع: يتجاهل حروف العلة الطويلة (ا و ي) لما البحث العادي ميلاقيش حاجة.
+const loosen = str => str.replace(/[\u0627\u0648\u064A]/g, '');
 
 const el = {
   q: document.getElementById('q'),
@@ -295,7 +303,7 @@ function setStatus(html, cls) {
 }
 
 function esc(s) {
-  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
 async function loadData() {
@@ -312,11 +320,24 @@ async function loadData() {
     }
   }
   state.norm = state.verses.map(v => normalize(v.text));
+  state.loose = state.norm.map(loosen);
   setStatus('');
   el.q.disabled = false;
-  const params = new URLSearchParams(location.search);
-  const initial = params.get('q');
+  const initial = new URLSearchParams(location.search).get('q');
   if (initial) { el.q.value = initial; runSearch(initial); }
+}
+
+function scan(index, tokens) {
+  const out = [];
+  for (let i = 0; i < index.length; i++) {
+    const t = index[i];
+    let ok = true;
+    for (const tok of tokens) {
+      if (t.indexOf(tok) === -1) { ok = false; break; }
+    }
+    if (ok) out.push(i);
+  }
+  return out;
 }
 
 function runSearch(q) {
@@ -331,14 +352,14 @@ function runSearch(q) {
     return;
   }
   const tokens = nq.split(' ').filter(Boolean);
-  const hits = [];
-  for (let i = 0; i < state.norm.length; i++) {
-    const t = state.norm[i];
-    let ok = true;
-    for (const tok of tokens) {
-      if (t.indexOf(tok) === -1) { ok = false; break; }
+  let hits = scan(state.norm, tokens);
+  let expanded = false;
+  if (!hits.length) {
+    const lt = tokens.map(loosen).filter(Boolean);
+    if (lt.length) {
+      const looseHits = scan(state.loose, lt);
+      if (looseHits.length) { hits = looseHits; expanded = true; }
     }
-    if (ok) hits.push(i);
   }
   if (tokens.length > 1) {
     hits.sort((x, y) => (state.norm[y].includes(nq) ? 1 : 0) - (state.norm[x].includes(nq) ? 1 : 0));
@@ -351,7 +372,10 @@ function runSearch(q) {
     setStatus(`مفيش نتائج لـ «${esc(q)}». جرّب كلمة أقصر أو جذر الكلمة (مثال: صبر بدل الصبر).`);
     return;
   }
-  setStatus(`<span class="count">لقينا <b>${toAr(hits.length)}</b> ${hits.length === 1 ? 'آية' : 'آية'} فيها «${esc(q)}»</span>`);
+  const note = expanded
+    ? ' <span class="loose-note">(بحث موسّع شوية عشان نلاقي صيغ قريبة)</span>'
+    : (hits.length < 5 ? ' <span class="loose-note">(لو عايزة نتايج أكتر جرّب كلمة أقصر، زي «صبر» بدل «الصبر»)</span>' : '');
+  setStatus(`<span class="count">لقينا <b>${toAr(hits.length)}</b> آية فيها «${esc(q)}»</span>${note}`);
   showMore();
 }
 
@@ -387,7 +411,7 @@ function cachedTafsir(key) {
   try {
     const raw = localStorage.getItem('tf:' + key);
     if (raw) { const v = JSON.parse(raw); tafsirCache.set(key, v); return v; }
-  } catch (e) {}
+  } catch (e) { /* التخزين المحلي مش متاح */ }
   return null;
 }
 
@@ -395,14 +419,14 @@ async function fetchTafsir(s, a) {
   const key = s + ':' + a;
   const hit = cachedTafsir(key);
   if (hit) return hit.text;
-  const res = await fetch(TAFSIR_API(s, a), { headers: { 'Accept': 'application/json' } });
+  const res = await fetch(TAFSIR_API(s, a), { headers: { Accept: 'application/json' } });
   if (!res.ok) throw new Error('HTTP ' + res.status);
   const j = await res.json();
   const text = htmlToText((j && j.tafsir && j.tafsir.text) || '');
   if (!text) throw new Error('empty');
   const val = { text };
   tafsirCache.set(key, val);
-  try { localStorage.setItem('tf:' + key, JSON.stringify(val)); } catch (e) {}
+  try { localStorage.setItem('tf:' + key, JSON.stringify(val)); } catch (e) { /* كاش اختياري */ }
   return text;
 }
 
@@ -417,7 +441,7 @@ async function toggleTafsir(card, btn, v) {
   btn.setAttribute('aria-expanded', 'true');
   panel = document.createElement('div');
   panel.className = 'tafsir-panel';
-  panel.innerHTML = `<p class="tafsir-title">تفسير الميسر</p><p class="tafsir-body loading">بيتم تحميل التفسير…</p>`;
+  panel.innerHTML = '<p class="tafsir-title">تفسير الميسر</p><p class="tafsir-body loading">بيتم تحميل التفسير…</p>';
   card.appendChild(panel);
   const body = panel.querySelector('.tafsir-body');
   try {
