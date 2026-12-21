@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>القرآن الكريم — بحث وتفسير</title>
+<meta name="description" content="ابحث في القرآن الكريم عن كلمة أو موضوع، واقرأ الآيات مع تفسير الميسر، واسم السورة ورقم الآية وهل هي مكية أم مدنية.">
+<meta name="theme-color" content="#0f5132">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f5132'/%3E%3Cpath d='M32 12l5.6 12.4L50 30l-12.4 5.6L32 48l-5.6-12.4L14 30l12.4-5.6z' fill='%23e7d3a9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f5ef;
+  --card:#ffffff;
+  --ink:#1c2b26;
+  --ink-soft:#5b6b64;
+  --line:#e6e0d3;
+  --green:#0f5132;
+  --green-soft:#e8f0ea;
+  --gold:#b08d57;
+  --gold-soft:#f3ead9;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(28,43,38,.05), 0 8px 24px rgba(28,43,38,.05);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  font-size:16px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{width:100%;max-width:780px;margin:0 auto;padding:0 18px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* header */
+.site-head{
+  background:linear-gradient(180deg,#0f5132 0%,#14603c 100%);
+  color:#f3efe4;
+  padding:34px 0 30px;
+  text-align:center;
+  border-bottom:3px solid var(--gold);
+}
+.brand-mark{width:40px;height:40px;color:#e7d3a9;display:block;margin:0 auto 8px}
+.site-head h1{
+  font-family:'Amiri Quran',serif;
+  font-size:clamp(28px,7vw,40px);
+  line-height:1.4;
+  margin:0;
+  font-weight:400;
+  letter-spacing:.5px;
+}
+.tagline{margin:6px 0 0;font-size:14.5px;color:#d9e4da;font-weight:400}
+
+/* search */
+.search-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:18px;
+  margin:-22px 0 0;
+  position:relative;
+}
+.search-field{position:relative;display:flex;align-items:center}
+.search-icon{position:absolute;inset-inline-start:14px;width:20px;height:20px;color:var(--green);opacity:.75;pointer-events:none}
+#q{
+  width:100%;
+  font-family:inherit;
+  font-size:17px;
+  color:var(--ink);
+  background:#fbfaf6;
+  border:1.5px solid var(--line);
+  border-radius:12px;
+  padding:14px 44px 14px 44px;
+  outline:none;
+  transition:border-color .15s, box-shadow .15s, background .15s;
+}
+#q::placeholder{color:#98a49e}
+#q:focus{border-color:var(--green);background:#fff;box-shadow:0 0 0 4px rgba(15,81,50,.10)}
+#q::-webkit-search-cancel-button{display:none}
+.clear-btn{
+  position:absolute;inset-inline-end:10px;
+  width:30px;height:30px;padding:0;display:grid;place-items:center;
+  border:0;border-radius:50%;background:transparent;color:var(--ink-soft);cursor:pointer;
+}
+.clear-btn:hover{background:var(--green-soft);color:var(--green)}
+.clear-btn svg{width:16px;height:16px}
+
+.examples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.examples-label{font-size:13.5px;color:var(--ink-soft)}
+.chip{
+  font-family:inherit;font-size:14px;
+  padding:6px 14px;border-radius:999px;
+  border:1px solid var(--line);background:#fbfaf6;color:var(--green);
+  cursor:pointer;transition:background .15s,border-color .15s,transform .05s;
+}
+.chip:hover{background:var(--green-soft);border-color:#cfe0d5}
+.chip:active{transform:scale(.98)}
+.hint{margin:12px 0 0;font-size:12.5px;color:#8b9791;line-height:1.6}
+
+/* status */
+.status{min-height:8px;padding:14px 2px 0;font-size:14px;color:var(--ink-soft)}
+.status.error{color:#9b2c2c}
+.status.loading{color:var(--ink-soft)}
+.count b{color:var(--green)}
+
+/* results */
+.results{display:flex;flex-direction:column;gap:14px;padding-bottom:8px}
+.ayah{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:18px 18px 14px;
+  scroll-margin-top:16px;
+}
+.ayah-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.surah{font-weight:700;color:var(--green);font-size:15px}
+.ayah-no{
+  display:inline-grid;place-items:center;
+  min-width:34px;height:34px;padding:0 8px;
+  border-radius:50%;
+  border:1.5px solid var(--gold);
+  color:var(--gold);
+  background:var(--gold-soft);
+  font-size:13px;font-weight:600;
+}
+.place{
+  font-size:12px;padding:2px 10px;border-radius:999px;
+  background:var(--green-soft);color:var(--green);border:1px solid #d7e4da;
+}
+.place.madinah{background:#eef1f8;color:#2f4a7a;border-color:#d8e0f0}
+.ayah-text{
+  font-family:'Amiri Quran',serif;
+  font-size:23px;
+  line-height:2.15;
+  margin:0 0 12px;
+  color:#14251f;
+  word-spacing:.06em;
+}
+.ayah-actions{display:flex;gap:8px;flex-wrap:wrap}
+.tafsir-btn{
+  font-family:inherit;font-size:14px;
+  padding:8px 16px;border-radius:10px;
+  border:1px solid #cfe0d5;background:var(--green-soft);color:var(--green);
+  cursor:pointer;font-weight:600;
+}
+.tafsir-btn:hover{background:#dcebe1}
+.tafsir-btn[aria-expanded="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.tafsir-panel{
+  margin-top:14px;
+  border-top:1px dashed var(--line);
+  padding-top:14px;
+  animation:fade .18s ease-out;
+}
+@keyframes fade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.tafsir-title{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:13px;color:var(--gold);font-weight:700}
+.tafsir-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.tafsir-body{margin:0;font-size:16.5px;line-height:2;color:#2c3b35}
+.tafsir-body.loading{color:#8b9791;font-size:14.5px}
+.tafsir-body.unavailable{color:#9b2c2c;font-size:14.5px}
+
+.more-wrap{display:flex;justify-content:center;padding:18px 0 8px}
+.more-btn{
+  font-family:inherit;font-size:15px;font-weight:600;
+  padding:11px 26px;border-radius:999px;
+  border:1px solid var(--green);background:#fff;color:var(--green);cursor:pointer;
+}
+.more-btn:hover{background:var(--green-soft)}
+
+.empty{
+  background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);
+  padding:26px 20px;text-align:center;color:var(--ink-soft);font-size:15px;
+}
+
+/* footer */
+.site-foot{
+  margin-top:26px;padding:22px 0 34px;
+  border-top:1px solid var(--line);
+  background:#f2efe6;
+  color:#6b7772;font-size:12.5px;line-height:1.9;
+}
+.site-foot p{margin:0 0 6px}
+.site-foot a{color:var(--green);text-decoration:none;border-bottom:1px dotted #a9bfb2}
+.site-foot .note{color:#8b9791}
+
+@media (max-width:420px){
+  .ayah-text{font-size:21px;line-height:2.1}
+  .search-card{padding:14px}
+  .site-head{padding:26px 0 26px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l6.6 14.7L53 27.3 38.6 33.9 32 48.6l-6.6-14.7L11 27.3l14.4-6.6z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="32" cy="56" r="2.4" fill="currentColor"/></svg>
+      <h1>القرآن الكريم</h1>
+      <p class="tagline">ابحث عن كلمة أو موضوع، واقرأ الآيات مع تفسيرها</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="search-card" aria-label="البحث في القرآن">
+    <label class="sr-only" for="q">ابحث في القرآن</label>
+    <div class="search-field">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="اكتب كلمة أو موضوع… مثال: الصبر" aria-describedby="search-hint">
+      <button id="clear" class="clear-btn" type="button" aria-label="مسح البحث" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="examples" id="examples" aria-label="أمثلة">
+      <span class="examples-label">جرّب:</span>
+      <button class="chip" type="button" data-q="الصبر">الصبر</button>
+      <button class="chip" type="button" data-q="الرحمة">الرحمة</button>
+      <button class="chip" type="button" data-q="العلم">العلم</button>
+      <button class="chip" type="button" data-q="التقوى">التقوى</button>
+    </div>
+    <p class="hint" id="search-hint">البحث يشمل نص القرآن كامل، ويتجاهل التشكيل وأشكال الألف (الصلاه = الصلاة).</p>
+  </section>
+
+  <section id="status" class="status" role="status" aria-live="polite"></section>
+
+  <section id="results" class="results" aria-label="نتائج البحث"></section>
+
+  <div class="more-wrap">
+    <button id="more" class="more-btn" type="button" hidden>عرض نتائج أكثر</button>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="src">نص القرآن: <a href="https://alquran.cloud" rel="noopener">AlQuran Cloud</a> (رسم عثماني) · التفسير: <a href="https://quran.com" rel="noopener">تفسير الميسر — Quran.com</a></p>
+    <p class="note">التفسير يُجلب من المصدر عند فتح الآية. لو مش متاح بيظهر تنبيه بدل ما نكتب أي كلام من عندنا.</p>
+  </div>
+</footer>
+
+<script defer>
+'use strict';
+
+const PAGE = 30;
+const TAFSIR_ID = 16; // تفسير الميسر
+const TAFSIR_API = (s, a) => `https://api.quran.com/api/v4/tafsirs/${TAFSIR_ID}/by_ayah/${s}:${a}`;
+
+const state = {
+  surahs: [],
+  verses: [],     // {s, sn, a, place, text}
+  norm: [],       // normalized text per verse
+  matches: [],
+  shown: 0,
+  query: ''
+};
+
+const AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+const toAr = n => String(n).replace(/\d/g, d => AR[+d]);
+
+const DIACRITICS = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+function normalize(str) {
+  return str
+    .replace(DIACRITICS, '')
+    .replace(/[\u0622\u0623\u0625\u0627\u0671]/g, 'ا')
+    .replace(/\u0649/g, 'ي')
+    .replace(/\u0629/g, 'ه')
+    .replace(/\u0624/g, 'و')
+    .replace(/\u0626/g, 'ي')
+    .replace(/[^\u0600-\u06FF\s]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const el = {
+  q: document.getElementById('q'),
+  clear: document.getElementById('clear'),
+  examples: document.getElementById('examples'),
+  status: document.getElementById('status'),
+  results: document.getElementById('results'),
+  more: document.getElementById('more')
+};
+
+function setStatus(html, cls) {
+  el.status.className = 'status' + (cls ? ' ' + cls : '');
+  el.status.innerHTML = html;
+}
+
+function esc(s) {
+  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+async function loadData() {
+  setStatus('جارٍ تحميل نص القرآن…', 'loading');
+  const res = await fetch('quran.json');
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const d = await res.json();
+  state.surahs = d.surahs;
+  const arr = d.verses.split('\n');
+  let i = 0;
+  for (const s of state.surahs) {
+    for (let a = 1; a <= s.ayahs; a++) {
+      state.verses.push({ s: s.n, sn: s.name, a, place: s.place, text: arr[i++] });
+    }
+  }
+  state.norm = state.verses.map(v => normalize(v.text));
+  setStatus('');
+  el.q.disabled = false;
+  const params = new URLSearchParams(location.search);
+  const initial = params.get('q');
+  if (initial) { el.q.value = initial; runSearch(initial); }
+}
+
+function runSearch(q) {
+  const nq = normalize(q || '');
+  state.query = q;
+  el.clear.hidden = !q;
+  if (!nq) {
+    state.matches = [];
+    el.results.innerHTML = '';
+    el.more.hidden = true;
+    setStatus('');
+    return;
+  }
+  const tokens = nq.split(' ').filter(Boolean);
+  const hits = [];
+  for (let i = 0; i < state.norm.length; i++) {
+    const t = state.norm[i];
+    let ok = true;
+    for (const tok of tokens) {
+      if (t.indexOf(tok) === -1) { ok = false; break; }
+    }
+    if (ok) hits.push(i);
+  }
+  if (tokens.length > 1) {
+    hits.sort((x, y) => (state.norm[y].includes(nq) ? 1 : 0) - (state.norm[x].includes(nq) ? 1 : 0));
+  }
+  state.matches = hits;
+  state.shown = 0;
+  el.results.innerHTML = '';
+  if (!hits.length) {
+    el.more.hidden = true;
+    setStatus(`مفيش نتائج لـ «${esc(q)}». جرّب كلمة أقصر أو جذر الكلمة (مثال: صبر بدل الصبر).`);
+    return;
+  }
+  setStatus(`<span class="count">لقينا <b>${toAr(hits.length)}</b> ${hits.length === 1 ? 'آية' : 'آية'} فيها «${esc(q)}»</span>`);
+  showMore();
+}
+
+function ayahCard(v) {
+  const placeTxt = v.place === 'makkah' ? 'مكية' : 'مدنية';
+  const card = document.createElement('article');
+  card.className = 'ayah';
+  card.innerHTML = `
+    <div class="ayah-head">
+      <span class="surah">سورة ${esc(v.sn)}</span>
+      <span class="ayah-no" title="رقم الآية">${toAr(v.a)}</span>
+      <span class="place ${v.place === 'madinah' ? 'madinah' : ''}">${placeTxt}</span>
+    </div>
+    <p class="ayah-text">${esc(v.text)}</p>
+    <div class="ayah-actions">
+      <button class="tafsir-btn" type="button" aria-expanded="false">التفسير</button>
+    </div>
+  `;
+  const btn = card.querySelector('.tafsir-btn');
+  btn.addEventListener('click', () => toggleTafsir(card, btn, v));
+  return card;
+}
+
+function htmlToText(html) {
+  const tmp = document.createElement('textarea');
+  tmp.innerHTML = String(html).replace(/<[^>]*>/g, ' ');
+  return tmp.value.replace(/\s+/g, ' ').trim();
+}
+
+const tafsirCache = new Map();
+function cachedTafsir(key) {
+  if (tafsirCache.has(key)) return tafsirCache.get(key);
+  try {
+    const raw = localStorage.getItem('tf:' + key);
+    if (raw) { const v = JSON.parse(raw); tafsirCache.set(key, v); return v; }
+  } catch (e) {}
+  return null;
+}
+
+async function fetchTafsir(s, a) {
+  const key = s + ':' + a;
+  const hit = cachedTafsir(key);
+  if (hit) return hit.text;
+  const res = await fetch(TAFSIR_API(s, a), { headers: { 'Accept': 'application/json' } });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const j = await res.json();
+  const text = htmlToText((j && j.tafsir && j.tafsir.text) || '');
+  if (!text) throw new Error('empty');
+  const val = { text };
+  tafsirCache.set(key, val);
+  try { localStorage.setItem('tf:' + key, JSON.stringify(val)); } catch (e) {}
+  return text;
+}
+
+async function toggleTafsir(card, btn, v) {
+  let panel = card.querySelector('.tafsir-panel');
+  if (panel) {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    panel.hidden = open;
+    return;
+  }
+  btn.setAttribute('aria-expanded', 'true');
+  panel = document.createElement('div');
+  panel.className = 'tafsir-panel';
+  panel.innerHTML = `<p class="tafsir-title">تفسير الميسر</p><p class="tafsir-body loading">بيتم تحميل التفسير…</p>`;
+  card.appendChild(panel);
+  const body = panel.querySelector('.tafsir-body');
+  try {
+    const text = await fetchTafsir(v.s, v.a);
+    body.className = 'tafsir-body';
+    body.textContent = text;
+  } catch (e) {
+    body.className = 'tafsir-body unavailable';
+    body.textContent = 'التفسير غير متاح دلوقتي. جرّب تفتحه تاني بعد شوية.';
+  }
+}
+
+function showMore() {
+  const slice = state.matches.slice(state.shown, state.shown + PAGE);
+  const frag = document.createDocumentFragment();
+  for (const i of slice) frag.appendChild(ayahCard(state.verses[i]));
+  el.results.appendChild(frag);
+  state.shown += slice.length;
+  el.more.hidden = state.shown >= state.matches.length;
+  if (!el.more.hidden) el.more.textContent = `عرض نتائج أكثر (${toAr(state.matches.length - state.shown)} متبقية)`;
+}
+
+let timer = null;
+el.q.addEventListener('input', () => {
+  el.clear.hidden = !el.q.value;
+  clearTimeout(timer);
+  timer = setTimeout(() => runSearch(el.q.value.trim()), 180);
+});
+el.q.addEventListener('keydown', e => {
+  if (e.key === 'Enter') { clearTimeout(timer); runSearch(el.q.value.trim()); }
+});
+el.clear.addEventListener('click', () => {
+  el.q.value = '';
+  el.clear.hidden = true;
+  el.q.focus();
+  runSearch('');
+});
+el.examples.addEventListener('click', e => {
+  const b = e.target.closest('.chip');
+  if (!b) return;
+  el.q.value = b.dataset.q;
+  el.clear.hidden = false;
+  runSearch(b.dataset.q);
+  el.q.focus();
+});
+el.more.addEventListener('click', showMore);
+
+el.q.disabled = true;
+loadData().catch(err => {
+  el.q.disabled = false;
+  setStatus('تعذّر تحميل نص القرآن. حدّث الصفحة وجرّب تاني.', 'error');
+  console.error(err);
+});
+
+</script>
+</body>
+</html>
