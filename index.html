@@ -1377,6 +1377,51 @@ html[data-theme="light"] .pr-platform{top:calc(50% + 46px);bottom:auto;width:168
   html[data-theme="light"] .pr-platform{top:calc(50% + 76px);width:206px;height:28px;filter:blur(13px)}
 }
 
+/* ===== بحث التفسير ===== */
+.tf-search{margin-top:16px}
+.tf-search-field{display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.4px}
+.tf-search-field input{
+  width:100%;padding:12px 14px;font:inherit;font-size:15px;letter-spacing:0;
+  border:1px solid var(--border);border-radius:4px;background:var(--surface-2);color:inherit;
+  -webkit-appearance:none;appearance:none;
+}
+.tf-search-field input::placeholder{color:inherit;opacity:.45}
+.tf-search-field input:focus{outline:none;border-color:var(--brass)}
+.tf-search-status{margin:10px 0 0;font-size:13px;line-height:1.7}
+.tf-search-status:empty{display:none}
+.tf-results{display:flex;flex-direction:column;gap:8px;margin-top:10px;max-height:400px;overflow-y:auto}
+.tf-results:empty{display:none}
+.tf-hit{
+  display:flex;flex-direction:column;gap:7px;width:100%;text-align:start;
+  padding:12px 14px;border:1px solid var(--border);border-radius:4px;
+  background:var(--surface-2);color:inherit;font:inherit;cursor:pointer;
+  transition:border-color .15s ease;
+}
+.tf-hit:hover,.tf-hit:focus-visible{border-color:var(--brass);outline:none}
+.tf-hit.is-active{border-color:var(--brass)}
+.tf-hit-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12px;opacity:.75}
+.tf-hit-surah{font-weight:600}
+.tf-hit-no{font-family:'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.5px}
+.tf-hit-text{font-family:'Amiri',serif;font-size:18px;line-height:1.95}
+.tf-more{margin:2px 0 0;font-size:12px;opacity:.7}
+
+html[data-theme="dark"] .tf-search-field>span{color:rgba(237,231,218,.55)}
+html[data-theme="dark"] .tf-search-field input{background:#282C31;border-color:rgba(232,226,214,.12);color:#E8E2D6}
+html[data-theme="dark"] .tf-search-field input:focus{border-color:#B08D57}
+html[data-theme="dark"] .tf-search-status{color:#9A968C}
+html[data-theme="dark"] .tf-search-status.empty{color:#F0B4B4}
+html[data-theme="dark"] .tf-hit{background:#282C31;border-color:rgba(232,226,214,.12)}
+html[data-theme="dark"] .tf-hit:hover,html[data-theme="dark"] .tf-hit.is-active{border-color:#B08D57}
+
+html[data-theme="light"] .tf-search-field>span{color:#6F6A60}
+html[data-theme="light"] .tf-search-field input{background:#FAF6EC;border-color:rgba(30,27,24,.16);color:#1E1B18}
+html[data-theme="light"] .tf-search-field input:focus{border-color:#A8843F}
+html[data-theme="light"] .tf-search-status{color:#6F6A60}
+html[data-theme="light"] .tf-search-status.empty{color:#8C4A3A}
+html[data-theme="light"] .tf-hit{background:#FAF6EC;border-color:rgba(30,27,24,.14)}
+html[data-theme="light"] .tf-hit:hover,html[data-theme="light"] .tf-hit.is-active{border-color:#A8843F}
+html[data-theme="light"] .tf-hit-text{color:#1E1B18}
+
 </style>
 </head>
 <body>
@@ -1609,6 +1654,14 @@ html[data-theme="light"] .pr-platform{top:calc(50% + 46px);bottom:auto;width:168
         <p class="kicker">تفسير القرآن</p>
         <h2>اختار سورة وآية</h2>
       </div>
+    </div>
+    <div class="tf-search">
+      <label class="field tf-search-field">
+        <span>دوّر بالكلام</span>
+        <input id="tfSearch" type="search" placeholder="اكتب كلمة أو جزء من آية…" autocomplete="off" spellcheck="false">
+      </label>
+      <p class="tf-search-status" id="tfSearchStatus" aria-live="polite"></p>
+      <div class="tf-results" id="tfResults"></div>
     </div>
     <div class="tf-form">
       <label class="field">
@@ -2731,6 +2784,18 @@ function initTafsir() {
     });
     document.getElementById('tfGo').addEventListener('click', () => tfShow());
     document.getElementById('tfAyah').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); tfShow(); } });
+    const tfInp = document.getElementById('tfSearch');
+    if (tfInp) {
+      let tm = null;
+      tfInp.addEventListener('input', () => {
+        clearTimeout(tm);
+        tm = setTimeout(() => tfSearch(tfInp.value), 180);
+      });
+      tfInp.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); clearTimeout(tm); tfSearch(tfInp.value); }
+        if (e.key === 'Escape') { tfInp.value = ''; tfSearch(''); }
+      });
+    }
     document.querySelectorAll('.tf-chips .chip').forEach(b => {
       b.addEventListener('click', () => {
         const s = state.surahs.find(x => x.n === +b.dataset.s);
@@ -2759,6 +2824,83 @@ function tfStep(dir) {
     if (s < 114) { s++; a = 1; } else { a = surah.ayahs; }
   }
   tfShow(s, a, true);
+}
+
+/* بحث التفسير بالكلام: بيدوّر في نفس نص القرآن اللي في صفحة التلاوة (بعد شيل التشكيل) */
+function tfSnippet(v, q) {
+  const nq = (normalize(q).split(' ').filter(Boolean)[0]) || '';
+  const words = String(v.text).split(/\s+/);
+  let hit = -1;
+  if (nq) {
+    for (let i = 0; i < words.length; i++) {
+      if (normalize(words[i]).indexOf(nq) !== -1) { hit = i; break; }
+    }
+  }
+  if (hit === -1) {
+    return words.slice(0, 11).join(' ') + (words.length > 11 ? ' …' : '');
+  }
+  const from = Math.max(0, hit - 3);
+  const to = Math.min(words.length, hit + 9);
+  return (from > 0 ? '… ' : '') + words.slice(from, to).join(' ') + (to < words.length ? ' …' : '');
+}
+
+function tfSearch(q) {
+  const box = document.getElementById('tfResults');
+  const st = document.getElementById('tfSearchStatus');
+  if (!box || !st) return;
+  const nq = normalize(q || '');
+  if (!nq) {
+    st.className = 'tf-search-status';
+    st.textContent = '';
+    box.innerHTML = '';
+    return;
+  }
+  if (!state.verses.length) {
+    st.className = 'tf-search-status';
+    st.textContent = 'جارٍ تحميل النص… جرّب تاني بعد لحظة.';
+    box.innerHTML = '';
+    return;
+  }
+  const tokens = nq.split(' ').filter(Boolean);
+  let hits = scan(state.norm, tokens);
+  let expanded = false;
+  if (!hits.length) {
+    const lt = tokens.map(loosen).filter(Boolean);
+    if (lt.length) {
+      const lh = scan(state.loose, lt);
+      if (lh.length) { hits = lh; expanded = true; }
+    }
+  }
+  if (!hits.length) {
+    st.className = 'tf-search-status empty';
+    st.textContent = 'مفيش نتايج، جرّب كلمة تانية.';
+    box.innerHTML = '';
+    return;
+  }
+  st.className = 'tf-search-status';
+  st.innerHTML = 'لقينا <b>' + toAr(hits.length) + '</b> آية فيها «' + esc(q) + '»' +
+    (expanded ? ' <span class="loose-note">(بحث موسّع شوية عشان نلاقي صيغ قريبة)</span>' : '');
+  const LIMIT = 40;
+  box.innerHTML = hits.slice(0, LIMIT).map(i => {
+    const v = state.verses[i];
+    const s = state.surahs.find(x => x.n === v.s);
+    const sn = s ? s.name : '';
+    return '<button class="tf-hit" type="button" data-s="' + v.s + '" data-a="' + v.a + '">' +
+      '<span class="tf-hit-head"><span class="tf-hit-surah">سورة ' + esc(sn) + '</span>' +
+      '<span class="tf-hit-no">آية ' + toAr(v.a) + '</span></span>' +
+      '<span class="tf-hit-text">' + esc(tfSnippet(v, q)) + '</span></button>';
+  }).join('');
+  if (hits.length > LIMIT) {
+    box.insertAdjacentHTML('beforeend',
+      '<p class="tf-more">بنعرض أول ' + toAr(LIMIT) + ' نتيجة من ' + toAr(hits.length) + ' — قرّب البحث شوية عشان تشوف أقل.</p>');
+  }
+  box.querySelectorAll('.tf-hit').forEach(b => {
+    b.addEventListener('click', () => {
+      box.querySelectorAll('.tf-hit').forEach(x => x.classList.remove('is-active'));
+      b.classList.add('is-active');
+      tfShow(+b.dataset.s, +b.dataset.a, true);
+    });
+  });
 }
 
 async function tfShow(s, a, scroll) {
