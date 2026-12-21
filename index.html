@@ -737,6 +737,37 @@ html,body{background:var(--bg)!important;color:var(--ink)!important}
 .credit{color:var(--muted)!important}
 .hint,.status,.loose-note,.setup-note,.plan-sub,.review-sub,.examples-label{color:var(--muted)!important}
 
+/* ===================== شاشة الدخول والتنقل ===================== */
+[hidden]{display:none!important}
+.home{padding:6px 0 30px}
+.home-lead{margin:16px 0 18px;text-align:center;color:var(--muted);font-size:14.5px}
+.tiles{display:grid;gap:14px}
+.tile{display:flex;align-items:center;gap:14px;padding:20px 18px;background:var(--surface);
+  border:1px solid var(--border);border-radius:4px;color:var(--ink);text-decoration:none;
+  transition:border-color .18s ease,background .18s ease}
+.tile:hover{border-color:var(--brass);background:var(--surface-2)}
+.tile:active{background:var(--surface-2)}
+.tile:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.tile-icon{flex:0 0 46px;width:46px;height:46px;display:grid;place-items:center;
+  color:var(--burgundy);background:var(--surface-2);border:1px solid var(--border);border-radius:4px}
+.tile-icon svg{width:24px;height:24px;display:block}
+.tile-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.tile-body b{font-family:'Amiri',serif;font-weight:700;font-size:22px;line-height:1.35}
+.tile-body small{color:var(--muted);font-size:12.5px;line-height:1.6}
+.tile-go{color:var(--brass);font-size:17px;line-height:1}
+.page{animation:pageIn .18s ease-out both}
+@keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.page{animation:none}}
+.site-head{position:relative}
+.back-btn{position:absolute;top:12px;inset-inline-start:12px;z-index:3;
+  display:inline-flex;align-items:center;gap:6px;padding:7px 11px;
+  font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:12.5px;line-height:1;
+  color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:4px;cursor:pointer}
+.back-btn:hover{border-color:var(--brass);color:var(--burgundy)}
+.back-btn:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+body.in-page .head-ornament{display:none}
+body.in-page .site-head{padding-bottom:30px}
+
 </style>
 </head>
 <body>
@@ -744,10 +775,13 @@ html,body{background:var(--bg)!important;color:var(--ink)!important}
 
 <header class="site-head">
   <div class="wrap head-inner">
+    <button class="back-btn" id="backBtn" type="button" hidden aria-label="رجوع للرئيسية">
+      <span aria-hidden="true">→</span> الرئيسية
+    </button>
     <p class="hijri" id="hijriLine">التاريخ الهجري</p>
-    <h1>القرآن الكريم</h1>
+    <h1 id="headTitle">القرآن الكريم</h1>
     <p class="created">Created by Mayan Salah</p>
-    <p class="tagline">مواقيت الصلاة · تعليم الصلاة · تفسير القرآن · حفظ يومي</p>
+    <p class="tagline" id="headTagline">مواقيت الصلاة · تعليم الصلاة · تفسير القرآن · حفظ يومي</p>
     <div class="head-ornament" aria-hidden="true">
       <span></span>
       <svg viewBox="0 0 64 64"><path d="M32 8l6 13.5L51.5 27 38 33l-6 13-6-13L12.5 27 26 21.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
@@ -758,6 +792,43 @@ html,body{background:var(--bg)!important;color:var(--ink)!important}
 
 <main class="wrap">
 
+  <section class="home" id="homeScreen" aria-label="اختيار القسم">
+    <p class="home-lead">اختاري إيه اللي تحبي تعمليه دلوقتي</p>
+    <nav class="tiles">
+      <a class="tile" href="#/prayer">
+        <span class="tile-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3.2c-2.6 0-4.7 2.1-4.7 4.7 0 1.5.7 2.8 1.8 3.7-2.6.8-4.5 3.2-4.5 6.1h14.8c0-2.9-1.9-5.3-4.5-6.1 1.1-.9 1.8-2.2 1.8-3.7 0-2.6-2.1-4.7-4.7-4.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M5.2 19.4h13.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </span>
+        <span class="tile-body">
+          <b>مواقيت الصلاة</b>
+          <small>مواقيت النهاردة · متابعة صلاتك · خطوات الصلاة</small>
+        </span>
+        <span class="tile-go" aria-hidden="true">←</span>
+      </a>
+      <a class="tile" href="#/quran">
+        <span class="tile-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 6.6C10.2 5.3 7.8 4.8 5 4.9v13.4c2.8-.1 5.2.4 7 1.7 1.8-1.3 4.2-1.8 7-1.7V4.9c-2.8-.1-5.2.4-7 1.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 6.6V20" stroke="currentColor" stroke-width="1.7"/></svg>
+        </span>
+        <span class="tile-body">
+          <b>القرآن والتفسير</b>
+          <small>بحث في كل آيات القرآن · تفسير الميسر لكل آية</small>
+        </span>
+        <span class="tile-go" aria-hidden="true">←</span>
+      </a>
+      <a class="tile" href="#/memorize">
+        <span class="tile-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7 4.5h9.5a1.5 1.5 0 0 1 1.5 1.5v14l-6-3.2-6 3.2V6a1.5 1.5 0 0 1 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="tile-body">
+          <b>الحفظ</b>
+          <small>خطة يومية · تسميع بالصوت · مراجعة</small>
+        </span>
+        <span class="tile-go" aria-hidden="true">←</span>
+      </a>
+    </nav>
+  </section>
+
+  <div class="page" id="page-prayer" hidden>
   <!-- ============ مواقيت الصلاة ============ -->
   <section class="hero-card" id="prayerHero" aria-label="مواقيت الصلاة">
     <div class="hero-top">
@@ -789,6 +860,37 @@ html,body{background:var(--bg)!important;color:var(--ink)!important}
     <div class="week-bar" id="weekBar"></div>
   </section>
 
+  <!-- ============ تعليم الصلاة ============ -->
+  <section class="card teach-card" id="teachCard" aria-label="تعليم الصلاة">
+    <div class="card-head">
+      <div>
+        <p class="kicker">تعليم الصلاة</p>
+        <h2>خطوات الصلاة بالترتيب</h2>
+      </div>
+    </div>
+    <ol class="steps" id="stepsList">
+      <li><b>الوضوء.</b> نية الطهارة، غسل الكفين، المضمضة والاستنشاق، غسل الوجه، اليدين للمرفقين، مسح الرأس والأذنين، غسل الرجلين للمكعبين، بالترتيب والموالاة.</li>
+      <li><b>النية واستقبال القبلة.</b> تنوي في قلبك الصلاة المعينة (مثل: أصلي فرض الظهر)، وتستقبلين القبلة.</li>
+      <li><b>تكبيرة الإحرام.</b> «الله أكبر» مع رفع اليدين، وبها تبدأ الصلاة.</li>
+      <li><b>القيام والقراءة.</b> تقرأين الفاتحة ثم سورة قصيرة في الركعتين الأولى والثانية.</li>
+      <li><b>الركوع.</b> «سبحان ربي العظيم» ثلاثًا، ثم الرفع: «سمع الله لمن حمده، ربنا ولك الحمد».</li>
+      <li><b>السجود.</b> «سبحان ربي الأعلى» ثلاثًا، ثم الجلوس بين السجدتين، ثم سجدة ثانية.</li>
+      <li><b>التشهد والتسليم.</b> التشهد في الجلوس الأخير، والصلاة على النبي ﷺ، ثم التسليم: «السلام عليكم ورحمة الله» يمينًا ثم يسارًا.</li>
+    </ol>
+    <div class="rakah-box">
+      <p class="rakah-title">عدّاد الركعات</p>
+      <div class="rakah-picker" id="rakahPicker"></div>
+      <div class="rakah-counter">
+        <button class="btn-ghost" type="button" id="rakahMinus" aria-label="ناقص ركعة">−</button>
+        <span class="rakah-num" id="rakahNum">٠ / ٢</span>
+        <button class="btn-primary" type="button" id="rakahPlus">ركعة تمت</button>
+      </div>
+    </div>
+    <p class="hint">المصدر: صفة الصلاة كما في كتب الفقه المعتمدة، ومنها ما تنشره <a href="https://www.dar-alifta.org" rel="noopener">دار الإفتاء المصرية</a>. المكتوب هنا هو الحد الأدنى المتفق عليه، وسيبنا التفاصيل اللي فيها خلاف بين المذاهب.</p>
+  </section>
+  </div>
+
+  <div class="page" id="page-quran" hidden>
   <!-- ============ القرآن والتفسير ============ -->
   <section class="card search-card" aria-label="البحث في القرآن">
     <div class="card-head">
@@ -819,7 +921,9 @@ html,body{background:var(--bg)!important;color:var(--ink)!important}
       <button id="more" class="more-btn" type="button" hidden>عرض نتائج أكثر</button>
     </div>
   </section>
+  </div>
 
+  <div class="page" id="page-memorize" hidden>
   <!-- ============ حفظ ============ -->
   <section id="hifzSection" aria-label="حفظ القرآن">
     <div id="planCard"></div>
@@ -827,35 +931,7 @@ html,body{background:var(--bg)!important;color:var(--ink)!important}
     <div id="practiceBlock"></div>
     <div id="reviewBlock"></div>
   </section>
-
-  <!-- ============ تعليم الصلاة ============ -->
-  <section class="card teach-card" id="teachCard" aria-label="تعليم الصلاة">
-    <div class="card-head">
-      <div>
-        <p class="kicker">تعليم الصلاة</p>
-        <h2>خطوات الصلاة بالترتيب</h2>
-      </div>
-    </div>
-    <ol class="steps" id="stepsList">
-      <li><b>الوضوء.</b> نية الطهارة، غسل الكفين، المضمضة والاستنشاق، غسل الوجه، اليدين للمرفقين، مسح الرأس والأذنين، غسل الرجلين للمكعبين، بالترتيب والموالاة.</li>
-      <li><b>النية واستقبال القبلة.</b> تنوي في قلبك الصلاة المعينة (مثل: أصلي فرض الظهر)، وتستقبلين القبلة.</li>
-      <li><b>تكبيرة الإحرام.</b> «الله أكبر» مع رفع اليدين، وبها تبدأ الصلاة.</li>
-      <li><b>القيام والقراءة.</b> تقرأين الفاتحة ثم سورة قصيرة في الركعتين الأولى والثانية.</li>
-      <li><b>الركوع.</b> «سبحان ربي العظيم» ثلاثًا، ثم الرفع: «سمع الله لمن حمده، ربنا ولك الحمد».</li>
-      <li><b>السجود.</b> «سبحان ربي الأعلى» ثلاثًا، ثم الجلوس بين السجدتين، ثم سجدة ثانية.</li>
-      <li><b>التشهد والتسليم.</b> التشهد في الجلوس الأخير، والصلاة على النبي ﷺ، ثم التسليم: «السلام عليكم ورحمة الله» يمينًا ثم يسارًا.</li>
-    </ol>
-    <div class="rakah-box">
-      <p class="rakah-title">عدّاد الركعات</p>
-      <div class="rakah-picker" id="rakahPicker"></div>
-      <div class="rakah-counter">
-        <button class="btn-ghost" type="button" id="rakahMinus" aria-label="ناقص ركعة">−</button>
-        <span class="rakah-num" id="rakahNum">٠ / ٢</span>
-        <button class="btn-primary" type="button" id="rakahPlus">ركعة تمت</button>
-      </div>
-    </div>
-    <p class="hint">المصدر: صفة الصلاة كما في كتب الفقه المعتمدة، ومنها ما تنشره <a href="https://www.dar-alifta.org" rel="noopener">دار الإفتاء المصرية</a>. المكتوب هنا هو الحد الأدنى المتفق عليه، وسيبنا التفاصيل اللي فيها خلاف بين المذاهب.</p>
-  </section>
+  </div>
 </main>
 
 <footer class="site-foot">
@@ -1793,6 +1869,30 @@ loadData().catch(err => {
   setStatus('تعذّر تحميل نص القرآن. حدّث الصفحة وجرّب تاني.', 'error');
   console.error(err);
 });
+
+/* ===================== التنقل بين الصفحات ===================== */
+const PAGES = { prayer: 'مواقيت الصلاة', quran: 'القرآن والتفسير', memorize: 'الحفظ' };
+const homeScreen = document.getElementById('homeScreen');
+const backBtn = document.getElementById('backBtn');
+const headTagline = document.getElementById('headTagline');
+const HOME_TAGLINE = 'مواقيت الصلاة · تعليم الصلاة · تفسير القرآن · حفظ يومي';
+
+function currentRoute() {
+  const raw = (location.hash || '').replace(/^#\/?/, '').replace(/\/+$/, '');
+  return Object.prototype.hasOwnProperty.call(PAGES, raw) ? raw : '';
+}
+function renderRoute() {
+  const r = currentRoute();
+  document.querySelectorAll('.page').forEach(p => { p.hidden = (p.id !== 'page-' + r); });
+  homeScreen.hidden = !!r;
+  backBtn.hidden = !r;
+  document.body.classList.toggle('in-page', !!r);
+  if (headTagline) headTagline.textContent = r ? PAGES[r] : HOME_TAGLINE;
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', renderRoute);
+if (backBtn) backBtn.addEventListener('click', () => { location.hash = '#/'; });
+renderRoute();
 
 </script>
 </body>
