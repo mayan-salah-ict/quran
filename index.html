@@ -1127,6 +1127,17 @@ main{padding-top:12px!important}
 .site-foot .src{font-size:11.5px;line-height:1.9}
 .site-foot .credit{margin-top:10px}
 
+/* ---------- أيقونات SVG بدل الإيموجي ---------- */
+.p-icon,.s-icon,.hero-badge{color:rgba(168,132,63,.85)}
+.p-icon svg,.s-icon svg,.hero-badge svg{display:block}
+.p-icon svg{width:19px;height:19px}
+.s-icon svg{width:21px;height:21px}
+.hero-badge svg{width:26px;height:26px}
+.prayer-cell.is-next .p-icon{color:#D9B96E}
+.salah-btn.done .s-icon{color:#D9B96E}
+.btn-primary svg,.btn-ghost svg,.more-btn svg{width:15px;height:15px;display:inline-block;
+  vertical-align:-2px;margin-inline-end:6px}
+
 </style>
 </head>
 <body>
@@ -1217,7 +1228,7 @@ main{padding-top:12px!important}
         <h2 class="next-name" id="nextPrayerName">بنحسب المواقيت…</h2>
         <p class="countdown" id="countdown"><span class="cd-label">باقي</span><span class="cd-time" id="cdTime">—</span></p>
       </div>
-      <div class="hero-badge" id="nextPrayerIcon" aria-hidden="true">🕌</div>
+      <div class="hero-badge" id="nextPrayerIcon" aria-hidden="true"></div>
     </div>
     <div class="prayer-grid" id="prayerGrid"></div>
     <p class="hero-note" id="prayerNote">المواقيت من Aladhan API (طريقة الهيئة المصرية العامة للمساحة).</p>
@@ -1681,7 +1692,7 @@ function renderHifz() {
 function renderPlanSetup() {
   const shortSurahs = [112, 113, 114, 111, 105, 106, 108, 103, 110, 109];
   const opts = state.surahs.map(s => {
-    const mark = shortSurahs.includes(s.n) ? ' ⭐' : '';
+    const mark = shortSurahs.includes(s.n) ? ' ★' : '';
     return `<option value="${s.n}">${esc(s.name)} — ${toAr(s.ayahs)} آية${mark}</option>`;
   }).join('');
   const perDay = [1, 2, 3, 4, 5, 7, 10].map(n => `<option value="${n}"${n === 2 ? ' selected' : ''}>${toAr(n)} ${n === 1 ? 'آية' : 'آيات'}</option>`).join('');
@@ -1698,7 +1709,7 @@ function renderPlanSetup() {
         </label>
       </div>
       <button id="planStart" class="btn-primary" type="button">ابدأ الخطة</button>
-      <p class="hint">⭐ = سور قصيرة مناسبة للبداية. تقدّمك بيتحفظ على الجهاز ده بس.</p>
+      <p class="hint">★ = سور قصيرة مناسبة للبداية. تقدّمك بيتحفظ على الجهاز ده بس.</p>
     </section>
   `;
   document.getElementById('planSurah').value = '112';
@@ -1781,7 +1792,7 @@ function renderToday() {
       </div>
       <div class="today-verses">${list}</div>
       <div class="practice-actions">
-        <button id="micBtn" class="btn-primary" type="button">🎙️ اسمّعني</button>
+        <button id="micBtn" class="btn-primary" type="button">' + ICON.mic + ' اسمّعني</button>
         <button id="typeBtn" class="btn-ghost" type="button">أو اكتب اللي سمعته</button>
       </div>
       <p class="hint">التسميع بالصوت محتاج إذن الميكروفون ومتصفح بيدعم تحويل الكلام لنص (زي كروم). النتيجة تقدير تقريبي.</p>
@@ -1913,7 +1924,7 @@ function openPractice(verses, mode, showTyping) {
       </div>
       <div class="today-verses">${list}</div>
       <div class="practice-actions">
-        <button id="micBtn2" class="btn-primary" type="button">🎙️ اسمّعني</button>
+        <button id="micBtn2" class="btn-primary" type="button">' + ICON.mic + ' اسمّعني</button>
         <button id="typeToggle" class="btn-ghost" type="button">أو اكتب اللي سمعته</button>
       </div>
       <p class="mic-status" id="micStatus" role="status" aria-live="polite"></p>
@@ -1977,7 +1988,7 @@ function startMic() {
   let conf = -1;
   listening = true;
   setMicStatus('بسمعك… اتكلم عادي، ولما تخلص اضغط «اسمّعني» تاني.', 'live');
-  document.getElementById('micBtn2').textContent = '⏹ وقّف التسجيل';
+  document.getElementById('micBtn2').innerHTML = ICON.stop + ' وقّف التسجيل';
 
   recog.onresult = e => {
     let interim = '';
@@ -1995,7 +2006,7 @@ function startMic() {
   recog.onerror = ev => {
     listening = false;
     const b = document.getElementById('micBtn2');
-    if (b) b.textContent = '🎙️ اسمّعني';
+    if (b) b.innerHTML = ICON.mic + ' اسمّعني';
     if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
       setMicStatus('الميكروفون مقفول. افتح إذن الميكروفون من إعدادات المتصفح، أو اكتب اللي سمعته تحت.', 'warn');
       const tb = document.getElementById('typeBox');
@@ -2011,7 +2022,7 @@ function startMic() {
   recog.onend = () => {
     listening = false;
     const b = document.getElementById('micBtn2');
-    if (b) b.textContent = '🎙️ اسمّعني';
+    if (b) b.innerHTML = ICON.mic + ' اسمّعني';
     if (finalText.trim()) finishListening(finalText.trim(), conf);
     else setMicStatus('مش سمعت حاجة واضحة. جرّب تاني أو اكتب اللي سمعته.', 'warn');
   };
@@ -2080,7 +2091,7 @@ function renderResult(res, transcript) {
   }).join('');
 
   let verdict;
-  if (ratio >= 0.95) verdict = 'ما شاء الله، التسميع مطابق للآية تقريبًا 👏';
+  if (ratio >= 0.95) verdict = 'ما شاء الله، التسميع مطابق للآية تقريبًا';
   else if (ratio >= 0.75) verdict = 'قريب جدًا — فيه كام كلمة محتاجة تركيز.';
   else if (ratio >= 0.4) verdict = 'نص الآية تقريبًا ظاهر، بس فيه كلمات ناقصة أو غلط.';
   else verdict = 'التسميع بعيد عن نص الآية. جرّب تقرا الآية مرة كمان وبعدين سمّع.';
@@ -2105,12 +2116,23 @@ function renderResult(res, transcript) {
 
 /* ===================== مواقيت الصلاة ===================== */
 
+const svg = inner => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';
+const ICON = {
+  fajr: svg('<path d="M20.4 14.8A8.6 8.6 0 1 1 9.2 3.6 6.7 6.7 0 0 0 20.4 14.8z"/>'),
+  sunrise: svg('<path d="M2.5 19h19"/><path d="M7.6 19a4.4 4.4 0 0 1 8.8 0"/><path d="M12 11V6.4"/><path d="M9.9 8.5 12 6.4l2.1 2.1"/>'),
+  dhuhr: svg('<circle cx="12" cy="12" r="3.9"/><path d="M12 3.4v2.1M12 18.5v2.1M3.4 12h2.1M18.5 12h2.1M6 6l1.5 1.5M16.5 16.5 18 18M18 6l-1.5 1.5M7.5 16.5 6 18"/>'),
+  asr: svg('<circle cx="11.2" cy="11.2" r="3.7"/><path d="M11.2 3.6v2M3.6 11.2h2M5.7 5.7l1.5 1.5M16.7 5.7 15.2 7.2"/>'),
+  maghrib: svg('<path d="M2.5 19h19"/><path d="M7.6 19a4.4 4.4 0 0 1 8.8 0"/><path d="M12 4.6v4.2"/><path d="M9.7 6.5 12 8.8l2.3-2.3"/>'),
+  isha: svg('<path d="M19.8 14.6A7.9 7.9 0 1 1 9.4 4.2a6.1 6.1 0 0 0 10.4 10.4z"/><path d="M17.4 3.4l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z"/>'),
+  mic: svg('<path d="M12 3.6a2.7 2.7 0 0 1 2.7 2.7v4.9a2.7 2.7 0 0 1-5.4 0V6.3A2.7 2.7 0 0 1 12 3.6z"/><path d="M6.7 11.2a5.3 5.3 0 0 0 10.6 0"/><path d="M12 16.5V20"/><path d="M9.2 20h5.6"/>'),
+  stop: svg('<rect x="7" y="7" width="10" height="10" rx="2.2"/>')
+};
 const PRAYERS = [
-  { key: 'Fajr', ar: 'الفجر', icon: '🌅' },
-  { key: 'Dhuhr', ar: 'الظهر', icon: '☀️' },
-  { key: 'Asr', ar: 'العصر', icon: '🌤️' },
-  { key: 'Maghrib', ar: 'المغرب', icon: '🌇' },
-  { key: 'Isha', ar: 'العشاء', icon: '🌙' }
+  { key: 'Fajr', ar: 'الفجر', icon: ICON.fajr },
+  { key: 'Dhuhr', ar: 'الظهر', icon: ICON.dhuhr },
+  { key: 'Asr', ar: 'العصر', icon: ICON.asr },
+  { key: 'Maghrib', ar: 'المغرب', icon: ICON.maghrib },
+  { key: 'Isha', ar: 'العشاء', icon: ICON.isha }
 ];
 const ALADHAN = 'https://api.aladhan.com/v1/timingsByCity?city=Zagazig&country=Egypt&method=5';
 const prayerState = { times: null, timer: null, tz: null };
@@ -2209,7 +2231,7 @@ function tick() {
   document.getElementById('cdTime').textContent = h > 0
     ? toAr(h) + ':' + toAr(pad(m)) + ':' + toAr(pad(s))
     : toAr(pad(m)) + ':' + toAr(pad(s));
-  document.getElementById('nextPrayerIcon').textContent = next.icon;
+  document.getElementById('nextPrayerIcon').innerHTML = next.icon;
   const cells = document.querySelectorAll('.prayer-cell');
   for (const c of cells) c.classList.toggle('is-next', c.dataset.key === next.key);
   tickFast(nowSec, t);
