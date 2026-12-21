@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اتجاهات تصميم — القرآن والتفسير</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3EEE3; --surface:#FAF6EC; --surface-2:#EDE6D6;
+  --ink:#1E1B18; --muted:#6F6A60; --brass:#A8843F; --burgundy:#6E2233;
+  --border:rgba(30,27,24,.14);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
+.mock{display:none}
+.mock.on{display:block}
+.num{font-family:'IBM Plex Mono',monospace;letter-spacing:1px}
+h1,h2,h3{font-family:'Amiri',serif;font-weight:700;margin:0}
+.ayah{font-family:'Amiri',serif;line-height:2.05}
+
+/* ============ 1) Editorial ============ */
+.ed{padding:0 24px 60px;max-width:640px;margin:0 auto}
+.ed-top{padding:26px 0 0;border-bottom:1px solid var(--border);padding-bottom:16px}
+.ed-kicker{font-size:10.5px;letter-spacing:2.4px;color:var(--brass);margin:0 0 10px}
+.ed h1{font-size:38px;line-height:1.25;letter-spacing:-.2px}
+.ed-sub{margin:10px 0 0;font-size:13px;color:var(--muted);font-weight:300;line-height:1.9;max-width:34ch}
+.ed-search{display:flex;align-items:center;gap:10px;margin:26px 0 0;padding:12px 0;border-bottom:1.5px solid var(--ink)}
+.ed-search svg{width:18px;height:18px;color:var(--muted);flex:0 0 18px}
+.ed-search input{flex:1;border:0;background:transparent;font:inherit;font-size:17px;color:var(--ink);outline:none}
+.ed-search input::placeholder{color:var(--muted);font-weight:300}
+.ed-chips{display:flex;gap:18px;margin:16px 0 0;font-size:12.5px;color:var(--muted)}
+.ed-chips span{border-bottom:1px solid var(--border);padding-bottom:2px}
+.ed-status{margin:30px 0 0;font-size:12px;letter-spacing:.6px;color:var(--muted)}
+.ed-status b{color:var(--ink);font-weight:500}
+.ed-item{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:26px 0;border-top:1px solid var(--border)}
+.ed-item:first-of-type{margin-top:14px;border-top:1.5px solid var(--ink)}
+.ed-fig{font-family:'IBM Plex Mono',monospace;font-size:26px;color:var(--brass);line-height:1;padding-top:6px}
+.ed-meta{font-size:11px;letter-spacing:1.4px;color:var(--muted);margin:0 0 10px}
+.ed .ayah{font-size:23px;margin:0}
+.ed-taf{margin:16px 0 0}
+.ed-taf-btn{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:0;font:inherit;font-size:12px;letter-spacing:1px;color:var(--burgundy);cursor:pointer;border-bottom:1px solid var(--brass);padding-bottom:3px}
+.ed-taf-body{margin:14px 0 0;font-size:14px;line-height:2.05;font-weight:300;color:#2b2722}
+.ed-more{display:block;width:100%;margin:6px 0 0;padding:15px;background:none;border:1px solid var(--border);font:inherit;font-size:13px;color:var(--ink);cursor:pointer}
+
+/* ============ 2) Modern app ============ */
+.ma{background:var(--bg);min-height:100vh}
+.ma-bar{position:sticky;top:0;z-index:5;background:rgba(243,238,227,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.ma-bar-in{display:flex;align-items:center;gap:10px;padding:12px 16px}
+.ma-back{width:30px;height:30px;border-radius:9px;border:1px solid var(--border);background:var(--surface);display:grid;place-items:center;color:var(--ink)}
+.ma-bar h1{font-size:16px;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600}
+.ma-badge{margin-inline-start:auto;font-size:10.5px;color:var(--brass);border:1px solid rgba(168,132,63,.4);border-radius:999px;padding:3px 9px}
+.ma-tabs{display:flex;gap:6px;padding:0 16px 12px}
+.ma-tab{font-size:12px;padding:6px 12px;border-radius:999px;color:var(--muted);background:transparent;border:1px solid transparent}
+.ma-tab.on{background:var(--burgundy);color:#FAF6EC;border-color:var(--burgundy)}
+.ma-body{padding:16px 16px 60px}
+.ma-search{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:13px 14px;box-shadow:0 1px 2px rgba(30,27,24,.06)}
+.ma-search svg{width:17px;height:17px;color:var(--muted)}
+.ma-search input{flex:1;border:0;background:transparent;font:inherit;font-size:14.5px;outline:none;color:var(--ink)}
+.ma-chips{display:flex;gap:8px;overflow:auto;margin:12px 0 0;padding-bottom:2px}
+.ma-chip{font-size:12px;padding:6px 11px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);color:var(--ink);white-space:nowrap}
+.ma-status{display:flex;align-items:center;gap:8px;margin:18px 2px 10px;font-size:12px;color:var(--muted)}
+.ma-status b{color:var(--ink);font-weight:600}
+.ma-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin:0 0 12px;box-shadow:0 1px 2px rgba(30,27,24,.05)}
+.ma-card-head{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.ma-surah{font-size:12.5px;font-weight:600;color:var(--burgundy)}
+.ma-dot{width:3px;height:3px;border-radius:50%;background:var(--muted);opacity:.6}
+.ma-meta{font-size:11px;color:var(--muted)}
+.ma-ayah-no{margin-inline-start:auto;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--brass);border:1px solid rgba(168,132,63,.35);border-radius:8px;padding:2px 7px}
+.ma .ayah{font-size:21px;margin:0}
+.ma-taf{display:flex;align-items:center;gap:8px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--border)}
+.ma-taf-btn{font:inherit;font-size:12px;padding:7px 12px;border-radius:999px;background:transparent;border:1px solid var(--border);color:var(--ink)}
+.ma-taf-btn.on{background:var(--burgundy);border-color:var(--burgundy);color:#FAF6EC}
+.ma-taf-body{margin:12px 0 0;font-size:13.5px;line-height:1.95;color:#2b2722;background:var(--surface-2);border-radius:10px;padding:12px}
+.ma-more{width:100%;margin-top:4px;padding:13px;border-radius:12px;background:transparent;border:1px dashed var(--border);font:inherit;font-size:13px;color:var(--ink)}
+
+/* ============ 3) Luxury minimal ============ */
+.lm{padding:26px 20px 70px;min-height:100vh;background:var(--bg)}
+.lm-frame{border:1px solid rgba(168,132,63,.55);padding:30px 20px 34px;max-width:520px;margin:0 auto;position:relative;background:var(--surface)}
+.lm-frame::after{content:"";position:absolute;inset:5px;border:1px solid rgba(168,132,63,.22);pointer-events:none}
+.lm-orn{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--brass);margin:0 0 18px}
+.lm-orn span{height:1px;width:44px;background:rgba(168,132,63,.5)}
+.lm-orn i{width:6px;height:6px;transform:rotate(45deg);border:1px solid var(--brass);display:block}
+.lm-kicker{text-align:center;font-size:10px;letter-spacing:3px;color:var(--brass);margin:0 0 10px}
+.lm h1{text-align:center;font-size:29px;font-weight:400;line-height:1.5}
+.lm-sub{text-align:center;font-size:12.5px;color:var(--muted);font-weight:300;margin:10px auto 0;max-width:30ch;line-height:1.95}
+.lm-search{margin:26px 0 0;border:1px solid var(--border);background:transparent;display:flex;align-items:center;gap:10px;padding:12px 14px}
+.lm-search input{flex:1;border:0;background:transparent;font:inherit;font-size:14px;outline:none;color:var(--ink)}
+.lm-search svg{width:15px;height:15px;color:var(--brass)}
+.lm-chips{display:flex;justify-content:center;gap:14px;margin:16px 0 0;font-size:11.5px;color:var(--muted)}
+.lm-chips span::after{content:"·";margin-inline-start:14px;color:var(--border)}
+.lm-chips span:last-child::after{content:""}
+.lm-status{text-align:center;font-size:11px;letter-spacing:1.6px;color:var(--muted);margin:28px 0 4px}
+.lm-item{padding:24px 0;border-top:1px solid rgba(168,132,63,.28);text-align:center}
+.lm-item:first-of-type{border-top:0}
+.lm-meta{font-size:10px;letter-spacing:2px;color:var(--brass);margin:0 0 12px}
+.lm .ayah{font-size:21px;line-height:2.1;margin:0 auto;max-width:32ch}
+.lm-num{display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid rgba(168,132,63,.5);border-radius:50%;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--brass);margin:14px 0 0}
+.lm-taf-btn{margin:16px 0 0;background:none;border:0;border-bottom:1px solid rgba(168,132,63,.6);padding:0 0 3px;font:inherit;font-size:11px;letter-spacing:1.6px;color:var(--burgundy)}
+.lm-taf-body{margin:16px auto 0;max-width:34ch;font-size:13px;line-height:2.1;font-weight:300;color:#2b2722;text-align:justify}
+.lm-more{margin:8px auto 0;display:block;background:none;border:1px solid rgba(168,132,63,.45);padding:12px 26px;font:inherit;font-size:11px;letter-spacing:1.6px;color:var(--ink)}
+</style>
+</head>
+<body>
+
+<!-- ============ Editorial ============ -->
+<section class="mock" id="m-editorial">
+  <div class="ed">
+    <div class="ed-top">
+      <p class="ed-kicker num">القرآن والتفسير</p>
+      <h1>ابحث في القرآن</h1>
+      <p class="ed-sub">نص المصحف كامل برسم عثماني، مع تفسير الميسر لكل آية.</p>
+    </div>
+    <div class="ed-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5" stroke-linecap="round"/></svg>
+      <input value="الصبر" aria-label="بحث">
+    </div>
+    <div class="ed-chips"><span>الرحمة</span><span>العلم</span><span>التقوى</span><span>الصلاة</span></div>
+    <p class="ed-status">لقينا <b>٤</b> آيات فيها «الصبر»</p>
+
+    <article class="ed-item">
+      <div class="ed-fig">١٥٣</div>
+      <div>
+        <p class="ed-meta">سورة البقرة · مدنية</p>
+        <p class="ayah">يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ</p>
+        <div class="ed-taf">
+          <button class="ed-taf-btn" type="button">تفسير الميسر</button>
+          <p class="ed-taf-body">يا أيها المؤمنون اطلبوا العون من الله في كل أموركم: بالصبر على النوائب والمصائب، وبالصبر على ترك المعاصي والذنوب، والصبر على الطاعات والقربات، وبالصلاة التي تطمئن بها النفس، وتنهى عن الفحشاء والمنكر. إن الله مع الصابرين بعونه وتوفيقه وتسديده.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="ed-item">
+      <div class="ed-fig">١٥٥</div>
+      <div>
+        <p class="ed-meta">سورة البقرة · مدنية</p>
+        <p class="ayah">وَلَنَبْلُوَنَّكُم بِشَىْءٍۢ مِّنَ ٱلْخَوْفِ وَٱلْجُوعِ وَنَقْصٍۢ مِّنَ ٱلْأَمْوَٰلِ وَٱلْأَنفُسِ وَٱلثَّمَرَٰتِ ۗ وَبَشِّرِ ٱلصَّٰبِرِينَ</p>
+        <div class="ed-taf"><button class="ed-taf-btn" type="button">تفسير الميسر</button></div>
+      </div>
+    </article>
+
+    <button class="ed-more" type="button">عرض نتائج أكثر</button>
+  </div>
+</section>
+
+<!-- ============ Modern app ============ -->
+<section class="mock" id="m-modern">
+  <div class="ma">
+    <div class="ma-bar">
+      <div class="ma-bar-in">
+        <span class="ma-back" aria-hidden="true">→</span>
+        <h1>القرآن والتفسير</h1>
+        <span class="ma-badge num">١١٤ سورة</span>
+      </div>
+      <div class="ma-tabs">
+        <span class="ma-tab on">بحث</span>
+        <span class="ma-tab">فهرس السور</span>
+        <span class="ma-tab">تفسير</span>
+      </div>
+    </div>
+    <div class="ma-body">
+      <div class="ma-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5" stroke-linecap="round"/></svg>
+        <input value="الصبر" aria-label="بحث">
+      </div>
+      <div class="ma-chips"><span class="ma-chip">الصبر</span><span class="ma-chip">الرحمة</span><span class="ma-chip">العلم</span><span class="ma-chip">التقوى</span><span class="ma-chip">الصلاة</span></div>
+      <div class="ma-status"><b class="num">٤</b> نتائج لكلمة «الصبر»</div>
+
+      <div class="ma-card">
+        <div class="ma-card-head">
+          <span class="ma-surah">البقرة</span><span class="ma-dot"></span>
+          <span class="ma-meta">مدنية</span>
+          <span class="ma-ayah-no">١٥٣</span>
+        </div>
+        <p class="ayah">يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ</p>
+        <div class="ma-taf"><button class="ma-taf-btn on" type="button">تفسير الميسر</button></div>
+        <p class="ma-taf-body">يا أيها المؤمنون اطلبوا العون من الله في كل أموركم: بالصبر على النوائب والمصائب، وبالصبر على ترك المعاصي والذنوب، والصبر على الطاعات والقربات، وبالصلاة التي تطمئن بها النفس.</p>
+      </div>
+
+      <div class="ma-card">
+        <div class="ma-card-head">
+          <span class="ma-surah">البقرة</span><span class="ma-dot"></span>
+          <span class="ma-meta">مدنية</span>
+          <span class="ma-ayah-no">١٥٥</span>
+        </div>
+        <p class="ayah">وَلَنَبْلُوَنَّكُم بِشَىْءٍۢ مِّنَ ٱلْخَوْفِ وَٱلْجُوعِ وَنَقْصٍۢ مِّنَ ٱلْأَمْوَٰلِ وَٱلْأَنفُسِ وَٱلثَّمَرَٰتِ ۗ وَبَشِّرِ ٱلصَّٰبِرِينَ</p>
+        <div class="ma-taf"><button class="ma-taf-btn" type="button">تفسير الميسر</button></div>
+      </div>
+
+      <button class="ma-more" type="button">عرض نتائج أكثر</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Luxury minimal ============ -->
+<section class="mock" id="m-luxury">
+  <div class="lm">
+    <div class="lm-frame">
+      <div class="lm-orn"><span></span><i></i><span></span></div>
+      <p class="lm-kicker num">القرآن والتفسير</p>
+      <h1>ابحث في القرآن</h1>
+      <p class="lm-sub">نص المصحف برسم عثماني، وتفسير الميسر لكل آية.</p>
+      <div class="lm-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5" stroke-linecap="round"/></svg>
+        <input value="الصبر" aria-label="بحث">
+      </div>
+      <div class="lm-chips"><span>الرحمة</span><span>العلم</span><span>التقوى</span></div>
+      <p class="lm-status num">٤ آيات</p>
+
+      <article class="lm-item">
+        <p class="lm-meta num">البقرة · ١٥٣ · مدنية</p>
+        <p class="ayah">يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ</p>
+        <div class="lm-num">١٥٣</div>
+        <div><button class="lm-taf-btn num" type="button">تفسير الميسر</button></div>
+        <p class="lm-taf-body">يا أيها المؤمنون اطلبوا العون من الله في كل أموركم: بالصبر على النوائب والمصائب، وبالصبر على ترك المعاصي والذنوب، والصبر على الطاعات والقربات، وبالصلاة التي تطمئن بها النفس، وتنهى عن الفحشاء والمنكر.</p>
+      </article>
+
+      <article class="lm-item">
+        <p class="lm-meta num">البقرة · ١٥٥ · مدنية</p>
+        <p class="ayah">وَلَنَبْلُوَنَّكُم بِشَىْءٍۢ مِّنَ ٱلْخَوْفِ وَٱلْجُوعِ وَنَقْصٍۢ مِّنَ ٱلْأَمْوَٰلِ وَٱلْأَنفُسِ وَٱلثَّمَرَٰتِ ۗ وَبَشِّرِ ٱلصَّٰبِرِينَ</p>
+      </article>
+
+      <button class="lm-more num" type="button">عرض نتائج أكثر</button>
+    </div>
+  </div>
+</section>
+
+<script>
+const ids = ['editorial','modern','luxury'];
+function pick(){
+  const h = (location.hash || '').replace('#','');
+  const want = ids.includes(h) ? h : 'editorial';
+  ids.forEach(i => document.getElementById('m-'+i).classList.toggle('on', i === want));
+}
+window.addEventListener('hashchange', pick); pick();
+</script>
+</body>
+</html>
