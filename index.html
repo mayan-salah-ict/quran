@@ -537,10 +537,12 @@ h1,h2{font-weight:600!important}
 
 /* العدّاد في سطر واحد */
 .next-name,.hero-kicker,.hero-note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.countdown{white-space:nowrap;overflow:visible}
-.countdown{font-size:clamp(15px,4vw,18px)!important;letter-spacing:1px}
+.countdown{white-space:nowrap;overflow:visible;display:inline-flex;align-items:baseline;gap:6px;direction:rtl;unicode-bidi:isolate}
+.cd-label{font-size:.82em;font-weight:400;letter-spacing:0;white-space:nowrap}
+.cd-time{white-space:nowrap;font-variant-numeric:tabular-nums}
+.countdown{font-size:clamp(15px,4vw,18px)!important;letter-spacing:0}
 @media (max-width:430px){
-  .countdown{font-size:16px!important;letter-spacing:1px}
+  .countdown{font-size:16px!important;letter-spacing:0}
   .next-name{font-size:18px!important}
   .hero-kicker{font-size:10.5px!important}
   .hero-note{font-size:10px!important}
@@ -562,6 +564,8 @@ body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif!important}
 h1,h2,h3,.next-name,.ayah-text,.site-head h1,.tafsir-body,.steps li{font-family:'Amiri',serif!important}
 h1,h2{font-weight:700!important}
 .hijri,.countdown,.p-time,.ayah-no,.rakah-num,.streak span,#streakNum,.result-score b{font-family:'IBM Plex Mono',ui-monospace,monospace!important;letter-spacing:1px}
+.cd-label{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif!important;letter-spacing:0!important;font-weight:400!important}
+.cd-time{letter-spacing:1px!important}
 .site-head{background:var(--bg)!important;border-bottom:1px solid var(--border)!important}
 .site-head::after{display:none!important}
 .site-head h1{color:var(--text)!important;font-size:clamp(30px,7.4vw,44px)!important}
@@ -760,7 +764,7 @@ html,body{background:var(--bg)!important;color:var(--ink)!important}
       <div>
         <p class="hero-kicker">مواقيت الصلاة النهاردة · الزقازيق</p>
         <h2 class="next-name" id="nextPrayerName">بنحسب المواقيت…</h2>
-        <p class="countdown" id="countdown">—</p>
+        <p class="countdown" id="countdown"><span class="cd-label">باقي</span><span class="cd-time" id="cdTime">—</span></p>
       </div>
       <div class="hero-badge" id="nextPrayerIcon" aria-hidden="true">🕌</div>
     </div>
@@ -1654,9 +1658,9 @@ function tick() {
   const s = diff % 60;
   document.getElementById('nextPrayerName').textContent = next.ar + (tomorrow ? ' (بكرة)' : '') + ' · ' + fmt12(t[next.key]);
   const pad = n => String(n).padStart(2, '0');
-  document.getElementById('countdown').textContent = 'باقي ' + (h > 0
-    ? toAr(pad(h)) + ':' + toAr(pad(m)) + ':' + toAr(pad(s))
-    : toAr(pad(m)) + ':' + toAr(pad(s)));
+  document.getElementById('cdTime').textContent = h > 0
+    ? toAr(h) + ':' + toAr(pad(m)) + ':' + toAr(pad(s))
+    : toAr(pad(m)) + ':' + toAr(pad(s));
   document.getElementById('nextPrayerIcon').textContent = next.icon;
   const cells = document.querySelectorAll('.prayer-cell');
   for (const c of cells) c.classList.toggle('is-next', c.dataset.key === next.key);
