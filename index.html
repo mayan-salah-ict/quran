@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b3d2c'/%3E%3Cpath d='M32 12l5.6 12.4L50 30l-12.4 5.6L32 48l-5.6-12.4L14 30l12.4-5.6z' fill='%23e7d3a9'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#f7f5ef;
@@ -412,9 +412,133 @@ body{background:linear-gradient(180deg,#f4f1e8 0%,#f8f6f0 240px,#f7f5ef 100%)}
 }
 .credit::before{content:none}
 
+/* ===================== ثيم زيتوني وطيني ===================== */
+:root{
+  --bg:#1C2018; --surface:#262B21; --surface-2:#2E3428;
+  --accent:#B4693F; --accent-soft:rgba(180,105,63,.35);
+  --text:#E9E4D8; --muted:#A8A296; --border:rgba(233,228,216,.12);
+  --green:#B4693F; --green-soft:rgba(180,105,63,.12); --gold:#B4693F; --gold-soft:rgba(180,105,63,.12);
+  --line:rgba(233,228,216,.12); --ink:#E9E4D8; --ink-soft:#A8A296; --card:#262B21; --paper:#1C2018;
+  --radius:4px; --shadow:none;
+}
+html{background:var(--bg)}
+body{
+  background:var(--bg)!important;color:var(--text);
+  font-family:'Noto Sans Arabic',system-ui,sans-serif;font-size:16px;
+}
+.paper{
+  position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;
+}
+h1,h2,.next-name,.ayah-text,.site-head h1{font-family:'Noto Naskh Arabic',serif!important}
+h1,h2{font-weight:600!important}
+.hijri,.countdown,.p-time,.ayah-no,.rakah-num,.streak span,#streakNum{
+  font-family:ui-monospace,'SFMono-Regular',Menlo,monospace!important;letter-spacing:1px;
+}
+.site-head{background:var(--bg)!important;border-bottom:1px solid var(--border);padding:34px 0 46px;text-align:center}
+.site-head::after{display:none!important}
+.site-head h1{color:var(--text);font-size:clamp(28px,7vw,40px)}
+.hijri{color:var(--muted);font-size:11px}
+.tagline{color:var(--muted);font-size:13.5px}
+.created{color:var(--muted)!important;font-size:11px!important;font-weight:400;letter-spacing:1px;opacity:.85}
+.head-ornament{color:var(--accent)}
+.head-ornament span{background:linear-gradient(90deg,transparent,var(--accent-soft))!important}
+.head-ornament span:last-child{background:linear-gradient(270deg,transparent,var(--accent-soft))!important}
+.card,.hero-card,.ayah,.search-card,.rakah-box,.result-box,.empty{
+  background:var(--surface)!important;border:1px solid var(--border)!important;
+  border-radius:4px!important;box-shadow:none!important;
+}
+.hero-card{margin:-30px 0 14px;color:var(--text);padding:18px}
+.hero-kicker{color:var(--muted);font-size:11px;letter-spacing:1px}
+.next-name{color:var(--text);font-size:clamp(19px,4.6vw,24px);font-weight:600}
+.countdown{color:var(--text);font-size:clamp(14px,3.8vw,17px);font-weight:400}
+.hero-badge{background:var(--surface-2)!important;border:1px solid var(--border)!important;border-radius:4px;color:var(--text)}
+.prayer-cell{
+  background:transparent!important;border:1px solid var(--accent-soft)!important;border-radius:3px!important;
+  color:var(--text);
+}
+.prayer-cell.is-next{background:var(--accent)!important;border-color:var(--accent)!important;transform:none!important}
+.prayer-cell.is-next .p-name,.prayer-cell.is-next .p-time,.prayer-cell.is-next .p-icon{color:var(--bg)!important}
+.p-name{color:var(--muted);font-size:11.5px}
+.p-time{color:var(--text);font-weight:600;font-size:clamp(12px,3.4vw,17px)}
+.hero-note{color:var(--muted);font-size:11px}
+.kicker{color:var(--accent);font-size:10.5px;letter-spacing:1.2px}
+.card-head h2{color:var(--text)}
+.streak{background:var(--surface-2)!important;border:1px solid var(--border)!important;border-radius:3px;color:var(--text)}
+.streak span{color:var(--accent)}
+.salah-btn{background:transparent!important;border:1px solid var(--border)!important;border-radius:3px;color:var(--text)}
+.salah-btn:hover{background:var(--surface-2)!important;border-color:var(--accent-soft)!important}
+.salah-btn.done{background:var(--accent-soft)!important;border-color:var(--accent)!important;color:var(--text)}
+.salah-btn.done .s-state{color:var(--text)}
+.s-name{color:var(--text)}
+.s-state{color:var(--muted)}
+.week-head,.week-legend,.day-label{color:var(--muted)}
+.day-pips{background:var(--surface-2)!important;border-radius:3px}
+.pip{background:rgba(233,228,216,.08)!important}
+.pip.on{background:var(--accent)!important}
+.search-field #q,.field select,#typeBox textarea{
+  background:var(--surface-2)!important;border:1px solid var(--border)!important;border-radius:3px!important;color:var(--text);
+}
+#q::placeholder{color:var(--muted)}
+#q:focus{box-shadow:none!important;border-color:var(--accent)!important}
+.search-icon{color:var(--muted)}
+.chip,.btn-ghost{
+  background:transparent!important;border:1px solid var(--border)!important;border-radius:3px!important;color:var(--text)!important;
+}
+.chip:hover,.btn-ghost:hover{background:var(--surface-2)!important;border-color:var(--accent-soft)!important}
+.btn-primary{
+  background:var(--accent)!important;border:1px solid var(--accent)!important;color:var(--bg)!important;border-radius:3px!important;
+}
+.examples-label,.hint,.status{color:var(--muted)}
+.count b{color:var(--accent)}
+.ayah{border-radius:3px!important}
+.ayah-head .surah{color:var(--text)}
+.ayah-no{background:transparent!important;border:1px solid var(--accent-soft)!important;color:var(--accent)!important}
+.place,.place.madinah{background:transparent!important;border:1px solid var(--border)!important;color:var(--muted)!important}
+.ayah-text{color:var(--text)}
+.tafsir-btn{background:transparent!important;border:1px solid var(--border)!important;color:var(--text)!important;border-radius:3px}
+.tafsir-btn[aria-expanded="true"]{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--bg)!important}
+.tafsir-title{color:var(--accent)}
+.tafsir-title::after{background:var(--border)}
+.tafsir-body{color:var(--text)}
+.tafsir-panel{border-top:1px solid var(--border)}
+.more-btn{background:transparent!important;border:1px solid var(--border)!important;color:var(--text)!important;border-radius:3px}
+.more-btn:hover{background:var(--surface-2)!important}
+.loose-note,.setup-note,.plan-sub,.review-sub{color:var(--muted)!important}
+.plan-kicker{color:var(--accent)}
+.bar{background:var(--surface-2)!important;border-radius:2px}
+.bar span{background:var(--accent)!important;border-radius:2px}
+.score-badge{background:transparent!important;border:1px solid var(--accent-soft)!important;color:var(--accent)!important;border-radius:3px}
+.today-verses .ayah{background:var(--surface-2)!important}
+.review-row{border-top:1px solid var(--border)}
+.review-title{color:var(--text)}
+.steps li{color:var(--text)}
+.steps b{color:var(--text)}
+.steps li::before{background:var(--surface-2)!important;border:1px solid var(--accent-soft)!important;color:var(--accent)!important}
+.steps li::after{background:var(--border)!important}
+.rakah-box{background:var(--surface-2)!important;border:1px solid var(--border)!important}
+.rakah-title{color:var(--accent)}
+.rakah-pick.is-on{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--bg)!important}
+.rakah-num{color:var(--text)}
+.result-box{background:var(--surface-2)!important;border:1px solid var(--border)!important}
+.result-score,.result-verdict{color:var(--text)}
+.result-score b{color:var(--accent)}
+.result-lines{color:var(--text)}
+.result-note{color:var(--muted)}
+.w.ok{background:rgba(180,105,63,.22);color:var(--text)}
+.w.wrong{background:rgba(200,80,60,.22);color:#E9E4D8;text-decoration:underline wavy rgba(200,80,60,.7)}
+.w.missing{background:rgba(233,228,216,.1);color:var(--muted)}
+.w.neutral{background:transparent;color:var(--text)}
+.site-foot{background:var(--bg)!important;border-top:1px solid var(--border);color:var(--muted)}
+.site-foot a{color:var(--muted);border-bottom:1px dotted var(--border)}
+.site-foot .note{color:var(--muted)}
+.credit{color:var(--muted)!important;font-size:11px;letter-spacing:1px;opacity:.8}
+
 </style>
 </head>
 <body>
+<div class="paper" aria-hidden="true"></div>
 
 <header class="site-head">
   <div class="wrap head-inner">
