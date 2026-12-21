@@ -535,6 +535,16 @@ h1,h2{font-weight:600!important}
 .site-foot .note{color:var(--muted)}
 .credit{color:var(--muted)!important;font-size:11px;letter-spacing:1px;opacity:.8}
 
+/* العدّاد في سطر واحد */
+.countdown,.next-name,.hero-kicker,.hero-note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.countdown{font-size:clamp(13px,3.6vw,17px)!important;word-spacing:-1px;letter-spacing:.2px}
+@media (max-width:430px){
+  .countdown{font-size:15px!important}
+  .next-name{font-size:18px!important}
+  .hero-kicker{font-size:10.5px!important}
+  .hero-note{font-size:10px!important}
+}
+
 </style>
 </head>
 <body>
